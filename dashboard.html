@@ -109,9 +109,9 @@
       <select class="dash-select" id="kk-view" aria-label="家計簿の見方">
         <option value="標準">標準（家計簿アプリと同じ。投資・積立は黒字に含む）</option>
         <option value="投資込み">投資を支出とみなす</option>
-        <option value="積立込み">投資と目的別口座への積立も支出とみなす</option>
+        <option value="積立込み">投資と目的別資金への積立も支出とみなす</option>
       </select></p>
-    <p class="kk-note" data-view-note="標準">投資の積立と目的別口座への積立は振替なので、黒字に含まれます。</p>
+    <p class="kk-note" data-view-note="標準">投資の積立と目的別資金への積立は振替なので、黒字に含まれます。</p>
     <p class="kk-note" data-view-note="投資込み" hidden data-draw="txt" data-key="note-view-inv" data-source="texts" data-field="本文" data-where="キー=note-view-inv">—</p>
     <p class="kk-note" data-view-note="積立込み" hidden data-draw="txt" data-key="note-view-all" data-source="texts" data-field="本文" data-where="キー=note-view-all">—</p>
     <div class="kk-legend"><span style="--sw: var(--kk-cash)">収入</span><span style="--sw: var(--kk-out)">支出</span></div>
@@ -131,11 +131,11 @@
     <div class="kk-chart" data-draw="cash" data-source="kakeibo"></div>
     <div class="kk-tablewrap">
       <table data-source="kakeibo" data-row-key="年">
-        <thead><tr><th data-field="年">年</th><th data-field="収支">黒字</th><th data-field="投資積立">投資の積立</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="教育資金">教育資金</th><th data-field="目的別口座への積立">目的別口座</th><th data-field="自由に使える現金">自由に使える現金</th></tr></thead>
+        <thead><tr><th data-field="年">年</th><th data-field="収支">黒字</th><th data-field="投資積立">投資の積立</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="教育資金">教育資金</th><th data-field="目的別資金への積立">目的別資金</th><th data-field="自由に使える現金">自由に使える現金</th></tr></thead>
         <tbody data-draw="cashtable"></tbody>
       </table>
     </div>
-    <h3 class="kk-note" id="purpose-head">目的別口座への積立額と、代表口座への戻し</h3>
+    <h3 class="kk-note" id="purpose-head">目的別資金への積立額と、代表口座への戻し</h3>
     <div class="kk-tablewrap">
       <table data-source="purpose kakeibo" data-row-key="年">
         <thead data-draw="purposehead"></thead>
@@ -220,14 +220,14 @@
     <h3 class="kk-h">現金残高の内訳（月末）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-cashstack" data-source="texts" data-field="本文" data-where="キー=note-cashstack">—</p>
     <div class="kk-legend" style="align-items:center"><label><input type="checkbox" id="cb-def" checked> 生活防衛資金を表示</label></div>
-    <div class="kk-legend"><span style="--sw: var(--kk-cash)">生活費の口座</span><span style="--sw: var(--kk-purpose)" data-draw="txt" data-key="label-purpose" data-source="texts" data-field="本文" data-where="キー=label-purpose">—</span><span style="--sw: var(--kk-other)">電子マネーなど</span><span style="--sw: var(--kk-defense)">生活防衛資金</span></div>
+    <div class="kk-legend"><span style="--sw: var(--kk-cash)">生活資金</span><span style="--sw: var(--kk-purpose)" data-draw="txt" data-key="label-purpose" data-source="texts" data-field="本文" data-where="キー=label-purpose">—</span><span style="--sw: var(--kk-other)">電子マネーなど</span><span style="--sw: var(--kk-defense)">生活防衛資金</span></div>
     <div class="kk-chart" data-draw="cashstack" data-source="assets"></div>
   </section>
 
   <section class="kk-card" id="sec-cashbal" data-embeddable>
     <h3 class="kk-h">現金・預金とカード未払いの推移（月末）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-cashbal" data-source="texts" data-field="本文" data-where="キー=note-cashbal">—</p>
-    <div class="kk-legend"><span style="--sw: var(--kk-defense)">現預金</span><span style="--sw: var(--kk-cash)">生活用の現金</span><span style="--sw: var(--cds-text-secondary)">未払いを払った後に残る額</span><span style="--sw: color-mix(in srgb, var(--kk-debt) 60%, transparent)">カード未払い</span></div>
+    <div class="kk-legend"><span style="--sw: var(--kk-defense)">現預金</span><span style="--sw: var(--kk-cash)">生活資金</span><span style="--sw: var(--cds-text-secondary)">未払いを払った後に残る額</span><span style="--sw: color-mix(in srgb, var(--kk-debt) 60%, transparent)">カード未払い</span></div>
     <div class="kk-chart" data-draw="cashbal" data-source="assets"></div>
   </section>
 
@@ -262,7 +262,7 @@
     <h3 class="kk-h">残高の一覧</h3>
     <div class="kk-tablewrap">
       <table data-source="assets" data-row-key="日付">
-        <thead><tr><th data-field="日付">時点</th><th data-field="現預金">現預金</th><th data-field="生活費の口座">生活費の口座</th><th data-field="目的別口座">目的別口座</th><th data-field="電子マネーなど">電子マネーなど</th><th data-field="使えるお金">カード未払いを引いた残り</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="投資">投資</th><th data-field="iDeCo">iDeCo</th><th data-field="負債">負債</th><th data-field="純資産_投資除く">純資産（投資を除く）</th><th data-field="純資産">純資産</th></tr></thead>
+        <thead><tr><th data-field="日付">時点</th><th data-field="現預金">現預金</th><th data-field="生活資金">生活資金</th><th data-field="目的別資金">目的別資金</th><th data-field="電子マネーなど">電子マネーなど</th><th data-field="使えるお金">カード未払いを引いた残り</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="投資">投資</th><th data-field="iDeCo">iDeCo</th><th data-field="負債">負債</th><th data-field="純資産_投資除く">純資産（投資を除く）</th><th data-field="純資産">純資産</th></tr></thead>
         <tbody data-draw="assettable"></tbody>
       </table>
     </div>
@@ -360,17 +360,17 @@
   <section class="kk-card" id="sec-reserve" data-embeddable>
     <h3 class="kk-h">年に数回の支出への備え</h3>
     <p class="kk-note" data-draw="txt" data-key="note-reserve" data-source="texts" data-field="本文" data-where="キー=note-reserve">—</p>
-    <h4 class="kk-h4">年末に残高を合わせる口座</h4>
+    <h4 class="kk-h4">年末に残高を合わせる資金</h4>
     <div class="kk-tablewrap">
-      <table data-source="reservesum" data-row-key="口座">
-        <thead><tr><th data-field="口座">積立口座</th><th data-field="残高">今の残高</th><th data-field="残高の目標">目標の残高</th><th data-field="合わせる額">合わせる額</th><th data-field="今年の積立">今年の積立</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち口座から戻した額</th></tr></thead>
+      <table data-source="reservesum" data-row-key="資金">
+        <thead><tr><th data-field="資金">積立資金</th><th data-field="残高">今の残高</th><th data-field="残高の目標">目標の残高</th><th data-field="合わせる額">合わせる額</th><th data-field="今年の積立">今年の積立</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち戻した額</th></tr></thead>
         <tbody data-draw="reservekeeptable"></tbody>
       </table>
     </div>
-    <h4 class="kk-h4">1年の支出と積立を比べる口座</h4>
+    <h4 class="kk-h4">1年の支出と積立を比べる資金</h4>
     <div class="kk-tablewrap">
-      <table data-source="reservesum" data-row-key="口座">
-        <thead><tr><th data-field="口座">積立口座</th><th data-field="1年の目安">1年の目安</th><th data-field="今年の積立">今年の積立</th><th>積立 − 目安</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち口座から戻した額</th><th data-field="残高">今の残高</th><th data-field="対象の支出">対象の支出</th></tr></thead>
+      <table data-source="reservesum" data-row-key="資金">
+        <thead><tr><th data-field="資金">積立資金</th><th data-field="1年の目安">1年の目安</th><th data-field="今年の積立">今年の積立</th><th>積立 − 目安</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち戻した額</th><th data-field="残高">今の残高</th><th data-field="対象の支出">対象の支出</th></tr></thead>
         <tbody data-draw="reservesumtable"></tbody>
       </table>
     </div>
@@ -648,7 +648,7 @@ dash.calc('growth_cat', {
   });
 
   // 黒字の行き先（収入に対する割合の積み上げ棒）
-  const CK = [['投資積立', '投資の積立'], ['生活防衛資金', '生活防衛資金'], ['教育資金', '教育資金'], ['目的別口座への積立', '目的別の積立'], ['自由に使える現金', '自由に使える現金']];
+  const CK = [['投資積立', '投資の積立'], ['生活防衛資金', '生活防衛資金'], ['教育資金', '教育資金'], ['目的別資金への積立', '目的別の積立'], ['自由に使える現金', '自由に使える現金']];
   dash.draw('cash', (el) => {
     const d = dash.data('kakeibo');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
@@ -663,7 +663,7 @@ dash.calc('growth_cat', {
     const lo = Math.min(0, d3.min(st, (s) => d3.min(s, (p) => p[0])));
     const hi = d3.max(st, (s) => d3.max(s, (p) => p[1]));
     const yS = d3.scaleLinear([lo < 0 ? lo * 1.15 : 0, hi * 1.08], [H - m.b, m.t]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2022年から2026年の黒字を、投資の積立・生活防衛資金・教育資金・目的別口座・自由に使える現金に分け、収入に対する割合で積み上げた棒グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2022年から2026年の黒字を、投資の積立・生活防衛資金・教育資金・目的別資金・自由に使える現金に分け、収入に対する割合で積み上げた棒グラフ');
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
     // 年の目盛りはマイナスの棒と重ならないようグラフの下端に置き、0%には線を引く
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
@@ -678,7 +678,7 @@ dash.calc('growth_cat', {
     svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.y) + x.bandwidth() / 2).attr('y', m.t - 14).attr('text-anchor', 'middle').text((r) => (x.bandwidth() < 70 ? `${r.rate}%` : `黒字 ${r.rate}%`));
     el.insertBefore(svg.node(), el.firstChild);
   });
-  const kkPurpose = () => { const p = dash.data('purpose'); if (p.status !== 'ok') return null; const accts = [...new Set(p.data.map((r) => r['口座']))]; const v = {}; p.data.forEach((r) => { v[r['年'] + '|' + r['口座']] = kkNum(r['積立額']); }); return { accts, v }; };
+  const kkPurpose = () => { const p = dash.data('purpose'); if (p.status !== 'ok') return null; const accts = [...new Set(p.data.map((r) => r['資金']))]; const v = {}; p.data.forEach((r) => { v[r['年'] + '|' + r['資金']] = kkNum(r['積立額']); }); return { accts, v }; };
   dash.draw('purposehead', (th) => {
     const p = kkPurpose();
     const tr = document.createElement('tr');
@@ -691,7 +691,7 @@ dash.calc('growth_cat', {
     tb.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');
       const td0 = document.createElement('td'); td0.textContent = r['年']; tr.appendChild(td0);
-      [...p.accts.map((a) => p.v[r['年'] + '|' + a] ?? 0), kkNum(r['目的別口座への積立']), kkNum(r['目的別口座からの戻し'])].forEach((v) => { const td = document.createElement('td'); td.textContent = kkYen(v); if (v < 0) td.className = 'kk-bad'; tr.appendChild(td); });
+      [...p.accts.map((a) => p.v[r['年'] + '|' + a] ?? 0), kkNum(r['目的別資金への積立']), kkNum(r['目的別資金からの戻し'])].forEach((v) => { const td = document.createElement('td'); td.textContent = kkYen(v); if (v < 0) td.className = 'kk-bad'; tr.appendChild(td); });
       return tr;
     }));
   });
@@ -711,7 +711,7 @@ dash.calc('growth_cat', {
   const AK = [['投資', (r) => r.投資], ['iDeCo', (r) => r.iDeCo], ['防衛', (r) => r.防衛], ['生活', (r) => r.生活], ['目的', (r) => r.目的], ['他', (r) => r.他]];
   const assetRows = (d) => d.data.map((r) => {
     const n = (k) => kkNum(r[k]);
-    return { dt: d3.utcParse('%Y-%m-%d')(r['日付']), day: r['日付'], 投資: n('投資'), iDeCo: n('iDeCo'), 防衛: n('生活防衛資金'), 生活: n('生活費の口座'), 目的: n('目的別口座'), 他: n('ポイント') + n('電子マネーなど'),
+    return { dt: d3.utcParse('%Y-%m-%d')(r['日付']), day: r['日付'], 投資: n('投資'), iDeCo: n('iDeCo'), 防衛: n('生活防衛資金'), 生活: n('生活資金'), 目的: n('目的別資金'), 他: n('ポイント') + n('電子マネーなど'),
       借入: n('借入残高'), カード: n('カード未払'), 負債: n('負債'), 純資産: n('純資産'), 現預金: n('現預金'), 使える: n('使えるお金'), hasInv: r['投資'] !== '' && r['投資'] != null };
   });
   dash.draw('assets', (el) => {
@@ -726,7 +726,7 @@ dash.calc('growth_cat', {
     const hi = d3.max(rows, (r) => r.投資 + r.iDeCo + r.防衛 + r.生活 + r.目的 + r.他);
     const lo = d3.min(rows, (r) => r.負債);
     const yS = d3.scaleLinear([lo * 1.05, hi * 1.05], [H - m.b, m.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2023年12月から2026年12月までの、投資・iDeCo・生活防衛資金・生活費の口座などの資産と、借入・カード未払いの負債の積み上げ面グラフと、純資産の折れ線');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2023年12月から2026年12月までの、投資・iDeCo・生活防衛資金・生活資金などの資産と、借入・カード未払いの負債の積み上げ面グラフと、純資産の折れ線');
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
     const area = d3.area((p) => x(p.data.dt), (p) => yS(p[0]), (p) => yS(p[1])).curve(d3.curveMonotoneX);
@@ -744,7 +744,7 @@ dash.calc('growth_cat', {
         const [px] = d3.pointer(ev);
         const r = rows[Math.min(rows.length - 1, d3.bisector((q) => q.dt).center(rows, x.invert(px)))];
         guide.attr('x1', x(r.dt)).attr('x2', x(r.dt)).attr('opacity', 1);
-        showTip(el, t, ev, [r.day, `純資産 ${kkYen(r.純資産)}円`, `投資 ${kkYen(r.投資)}円`, `iDeCo ${kkYen(r.iDeCo)}円`, `生活防衛資金 ${kkYen(r.防衛)}円`, `生活費の口座 ${kkYen(r.生活)}円`, `${kkT('label-purpose') ?? '目的別口座'} ${kkYen(r.目的)}円`, `その他 ${kkYen(r.他)}円`, `${kkT('label-loan-left') ?? '借入の残り'} ${kkYen(r.借入)}円`, `カード未払い ${kkYen(r.カード)}円`]);
+        showTip(el, t, ev, [r.day, `純資産 ${kkYen(r.純資産)}円`, `投資 ${kkYen(r.投資)}円`, `iDeCo ${kkYen(r.iDeCo)}円`, `生活防衛資金 ${kkYen(r.防衛)}円`, `生活資金 ${kkYen(r.生活)}円`, `${kkT('label-purpose') ?? '目的別資金'} ${kkYen(r.目的)}円`, `その他 ${kkYen(r.他)}円`, `${kkT('label-loan-left') ?? '借入の残り'} ${kkYen(r.借入)}円`, `カード未払い ${kkYen(r.カード)}円`]);
       })
       .on('pointerleave', (ev) => { if (ev.pointerType === 'touch') return; t.hidden = true; guide.attr('opacity', 0); });
     el.insertBefore(svg.node(), el.firstChild);
@@ -758,17 +758,17 @@ dash.calc('growth_cat', {
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
-    const K = [['生活', 0, '生活費の口座'], ['目的', 3, kkT('label-purpose') ?? '目的別口座'], ['電子', 2, '電子マネーなど'], ['防衛', 1, '生活防衛資金']].filter((k) => window.kkShowDef || k[0] !== '防衛');
+    const K = [['生活', 0, '生活資金'], ['目的', 3, kkT('label-purpose') ?? '目的別資金'], ['電子', 2, '電子マネーなど'], ['防衛', 1, '生活防衛資金']].filter((k) => window.kkShowDef || k[0] !== '防衛');
     const rows = d.data.map((r) => {
       const n = (k) => kkNum(r[k]);
-      const o = { day: r['日付'], ym: r['日付'].slice(0, 7), 生活: n('生活費の口座'), 目的: n('目的別口座'), 電子: n('電子マネーなど'), 防衛: n('生活防衛資金') };
+      const o = { day: r['日付'], ym: r['日付'].slice(0, 7), 生活: n('生活資金'), 目的: n('目的別資金'), 電子: n('電子マネーなど'), 防衛: n('生活防衛資金') };
       o.tot = d3.sum(K, (k) => o[k[0]]);
       return o;
     });
     const W = el.clientWidth, H = 320, mg = { t: 16, r: 8, b: 26, l: 48 };
     const x = d3.scaleBand(rows.map((r) => r.ym), [mg.l, W - mg.r]).padding(0.15);
     const yS = d3.scaleLinear([0, d3.max(rows, (r) => r.tot) * 1.05], [H - mg.b, mg.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの月末の現預金を、生活費の口座・目的別口座・電子マネーなど・生活防衛資金に分けて積み上げた棒グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの月末の現預金を、生活資金・目的別資金・電子マネーなど・生活防衛資金に分けて積み上げた棒グラフ');
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(yS).ticks(6).tickSize(-(W - mg.l - mg.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.ym).filter((ym) => ym.endsWith('-01'))).tickFormat((ym) => ym.slice(0, 4)).tickSizeOuter(0));
     const st = d3.stack().keys(K.map((k) => k[0])).offset(d3.stackOffsetDiverging)(rows);
@@ -794,11 +794,11 @@ dash.calc('growth_cat', {
       const 生活用 = r.生活, 未払 = -r.カード;
       return { ...r, 生活用, 未払, 残る: 生活用 - 未払 };
     });
-    const S = [['現預金', '現預金'], ['生活用', '生活用の現金'], ['残る', '未払いを払った後に残る額']];
+    const S = [['現預金', '現預金'], ['生活用', '生活資金'], ['残る', '未払いを払った後に残る額']];
     const W = el.clientWidth, H = 310, m = { t: 46, r: 12, b: 26, l: 48 };
     const x = d3.scaleUtc(d3.extent(rows, (r) => r.dt), [m.l, W - m.r]);
     const yS = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.残る)), d3.max(rows, (r) => r.現預金) * 1.05], [H - m.b, m.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの、現預金・生活用の現金・カード未払いを払った後に残る額の折れ線と、カード未払いの面グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの、現預金・生活資金・カード未払いを払った後に残る額の折れ線と、カード未払いの面グラフ');
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yS(0)).attr('y2', yS(0)).style('stroke', 'var(--cds-chart-axis)');
@@ -806,7 +806,7 @@ dash.calc('growth_cat', {
     S.forEach(([k], i) => svg.append('path').datum(rows).attr('fill', 'none').style('stroke', [kkC.defense, kkC.cash, kkC.muted][i]).attr('stroke-width', 2).attr('d', d3.line((r) => x(r.dt), (r) => yS(r[k]))));
     const last = rows[rows.length - 1];
     svg.append('text').attr('x', W - m.r).attr('y', 14).attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-weight', 600)
-      .text(`生活用の現金 ${kkMan(last.生活用)}・カード未払い ${kkMan(last.未払)}（${last.day.slice(5).replace('-', '/')}）`);
+      .text(`生活資金 ${kkMan(last.生活用)}・カード未払い ${kkMan(last.未払)}（${last.day.slice(5).replace('-', '/')}）`);
     svg.append('text').attr('x', W - m.r).attr('y', 30).attr('text-anchor', 'end')
       .text(`払った後に残る額 ${kkMan(last.残る)}（現金は未払いの${(last.生活用 / last.未払).toFixed(1)}倍）`);
     const t = tip(el);
@@ -937,7 +937,7 @@ dash.calc('growth_cat', {
     const a = dash.data('assets');
     if (a.status !== 'ok') return null;
     const r = a.data[a.data.length - 1];
-    const cash = kkNum(r['生活費の口座']) + kkNum(r['カード未払']) + kkNum(r['生活防衛資金']);
+    const cash = kkNum(r['生活資金']) + kkNum(r['カード未払']) + kkNum(r['生活防衛資金']);
     return { cash, def: kkNum(r['生活防衛資金']), inv: kkNum(r['投資']) || 0, day: r['日付'] };
   };
   const fmtMonths = (mo) => (mo >= 24 ? `約${(mo / 12).toFixed(1)}年` : `約${mo.toFixed(1)}か月`);
@@ -1288,13 +1288,13 @@ dash.calc('growth_cat', {
     }));
   });
 
-  // 年に数回の支出への備え（reserve は 目的,年,金額 の縦長。目的と口座の名前はデータから）
+  // 年に数回の支出への備え（reserve は 目的,年,金額 の縦長。目的と資金の名前はデータから）
   const blank = (r, k) => r[k] === '' || r[k] == null, yen = (r, k) => (blank(r, k) ? '—' : kkYen(kkNum(r[k])));
   dash.draw('reservekeeptable', (tb) => {
     const d = dash.data('reservesum');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.filter((r) => r['見方'] === '残高').map((r) => {
-      return mkRow([[r['口座']], [yen(r, '残高')], [yen(r, '残高の目標')], [blank(r, '合わせる額') ? '—' : signedYen(kkNum(r['合わせる額']))], [yen(r, '今年の積立')], [yen(r, '今年の支出')], [yen(r, '今年の戻し')]]);
+      return mkRow([[r['資金']], [yen(r, '残高')], [yen(r, '残高の目標')], [blank(r, '合わせる額') ? '—' : signedYen(kkNum(r['合わせる額']))], [yen(r, '今年の積立')], [yen(r, '今年の支出')], [yen(r, '今年の戻し')]]);
     }));
   });
   dash.draw('reservesumtable', (tb) => {
@@ -1302,7 +1302,7 @@ dash.calc('growth_cat', {
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.filter((r) => r['見方'] !== '残高').map((r) => {
       const diff = blank(r, '1年の目安') || blank(r, '今年の積立') ? null : kkNum(r['今年の積立']) - kkNum(r['1年の目安']);
-      return mkRow([[r['口座']], [yen(r, '1年の目安')], [yen(r, '今年の積立')], diff == null ? ['—'] : [signedYen(diff), gainCls(diff)], [yen(r, '今年の支出')], [yen(r, '今年の戻し')], [yen(r, '残高')], [r['対象の支出']]]);
+      return mkRow([[r['資金']], [yen(r, '1年の目安')], [yen(r, '今年の積立')], diff == null ? ['—'] : [signedYen(diff), gainCls(diff)], [yen(r, '今年の支出')], [yen(r, '今年の戻し')], [yen(r, '残高')], [r['対象の支出']]]);
     }));
   });
   const reserveData = () => {
