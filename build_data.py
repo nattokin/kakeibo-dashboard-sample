@@ -36,11 +36,11 @@ ROLES = ["生活資金", "目的別資金", "電子マネーなど", "生活防�
 COLS = {
     "salary": ["年", "額面年収", "手取り", "社会保険料", "所得税", "住民税"],
     "monthly": ["年月", "月給"],
-    "kakeibo": ["年", "収入", "支出", "目的別資金からの戻し", "投資積立", "生活防衛資金", "教育資金", "目的別資金への積立"],
+    "kakeibo": ["年", "収入", "支出", "目的別資金からの戻し", "投資積立", "生活防衛資金", "目的別資金への積立"],
     "purpose": ["年", "資金", "積立額"],
     "expense": None,  # 年 と rules.json の expense_categories
-    "assets": ["日付", "生活資金", "目的別資金", "電子マネーなど", "生活防衛資金", "投資", "iDeCo", "ポイント", "カード未払", "借入残高"],
-    "minimum": ["区分", "項目", "年額", "既定"],
+    "assets": ["日付", "生活資金", "目的別資金", "電子マネーなど", "生活防衛資金", "投資", "投資_NISA", "iDeCo", "ポイント", "カード未払", "借入残高"],
+    "minimum": ["区分", "項目", "年額"],
     "pace": ["項目", "今月", "いつも同じ日まで", "前年同じ日まで", "月末見込み", "ひと月の平均"],
     "outlook": ["項目", "値"],
     "large": ["年", "区分", "金額"],
@@ -50,7 +50,7 @@ COLS = {
     "investyear": ["年", "年初の評価額", "積み立てた額", "値上がり", "利回り"],
     "funds": ["分類", "銘柄", "評価額", "取得額"],
     "reserve": ["目的", "年", "金額"],
-    "reservesum": ["資金", "対象の支出", "1年の目安", "今年の支出", "今年の積立", "今年の戻し", "残高", "見方", "残高の目標"],
+    "reservesum": ["資金", "対象の支出", "1年の目安", "今年の支出", "今年の積立", "今年の戻し", "残高"],
     "texts": ["キー", "本文"],
 }
 
@@ -131,7 +131,7 @@ def large_group(r, rules):
 def transfer(r, rules):
     """振替の明細を (種類, 資金の名前, 額) にする。集計に使わない振替なら None"""
     t = rules["transfers"]
-    groups = [(kind, "", t.get(kind, [])) for kind in ("投資積立", "ローン返済", "生活防衛資金", "教育資金")]
+    groups = [(kind, "", t.get(kind, [])) for kind in ("投資積立", "ローン返済", "生活防衛資金")]
     groups += [("目的別資金", fund, conds) for fund, conds in t.get("目的別資金", {}).items()]
     for kind, fund, conds in groups:
         c = hit(r, conds)
@@ -175,7 +175,7 @@ def yearly(income, spend, moves, rules, years):
         put = {f: sum(r["額"] for r in moves if r["年"] == y and r["資金"] == f and r["額"] > 0) for f in funds}
         back = -sum(r["額"] for r in moves if r["年"] == y and r["資金"] in put and r["額"] < 0)
         kakeibo.append({"年": y, "収入": total(income, 年=y), "支出": total(spend, 年=y) - back, "目的別資金からの戻し": back,
-                        **{k: total(moves, 年=y, 種類=k) for k in ("投資積立", "生活防衛資金", "教育資金")}, "目的別資金への積立": sum(put.values())})
+                        **{k: total(moves, 年=y, 種類=k) for k in ("投資積立", "生活防衛資金")}, "目的別資金への積立": sum(put.values())})
         purpose += [{"年": y, "資金": f, "積立額": v} for f, v in put.items()]
         expense.append({"年": y, **{c: total(spend, 年=y, 項目=c) for c in rules["expense_categories"] + ["ローン返済", REST]}})
         for g in [None] + [g["name"] for g in rules["large"]["groups"]]:
@@ -195,9 +195,9 @@ def minimum(spend, rules, year):
             if not loans:
                 continue
             name, v = f"{name}（月{loans[-1]:,}円×12）", loans[-1] * 12
-        rows.append({"区分": it["kind"], "項目": name, "年額": v, "既定": int(it["kind"] == "必需")})
+        rows.append({"区分": it["kind"], "項目": name, "年額": v})
     if sums[REST]:
-        rows.append({"区分": "必需", "項目": REST, "年額": sums[REST], "既定": 1})
+        rows.append({"区分": "必需", "項目": REST, "年額": sums[REST]})
     return sorted(rows, key=lambda r: r["区分"] != "必需")
 
 
@@ -290,8 +290,7 @@ def reserves(spend, moves, rules, this, fund_balance):
         s = [sum(cost[g, y] for g in f["groups"]) for y in years]
         flow = [r["額"] for r in moves if r["年"] == this and r["資金"] == f["name"]]
         rows.append({"資金": f["name"], "対象の支出": "、".join(f["groups"]) or "なし", "1年の目安": round(sum(s) / len(s)), "今年の支出": s[-1],
-                     "今年の積立": sum(v for v in flow if v > 0), "今年の戻し": -sum(v for v in flow if v < 0), "残高": fund_balance.get(f["name"], ""),
-                     "見方": "残高" if "keep" in f else "年間", "残高の目標": f.get("keep", "")})
+                     "今年の積立": sum(v for v in flow if v > 0), "今年の戻し": -sum(v for v in flow if v < 0), "残高": fund_balance.get(f["name"], "")})
     return detail, rows
 
 
@@ -310,15 +309,19 @@ def balances(rows, invest, rules):
         by[d][rule["role"]] += num(r["金額"])
         if "fund" in rule:
             funds[d][rule["fund"]] += num(r["金額"])
-    value = defaultdict(dict)  # (iDeCoか, 年月) → {日付: 評価額}
+    value = defaultdict(dict)  # (分け方, 年月) → {日付: 評価額}。分け方は iDeCo・投資（iDeCo以外）・NISA（投資のうち）
     for r in invest:
-        v = value[r["口座"] in rules.get("ideco_accounts", []), r["日付"][:7]]
-        v[r["日付"]] = v.get(r["日付"], 0) + num(r["評価額"])
+        ideco = r["口座"] in rules.get("ideco_accounts", [])
+        kinds = ["iDeCo"] if ideco else ["投資"] + (["NISA"] if r["口座"] in rules.get("nisa_accounts", []) else [])
+        for kind in kinds:
+            v = value[kind, r["日付"][:7]]
+            v[r["日付"]] = v.get(r["日付"], 0) + num(r["評価額"])
 
-    def latest(ideco, d):
-        v = {k: x for k, x in value[ideco, d[:7]].items() if k <= d}
+    def latest(kind, d):
+        v = {k: x for k, x in value[kind, d[:7]].items() if k <= d}
         return v[max(v)] if v else ""
-    out = [{"日付": d, **{k: by[d][k] for k in ROLES}, "投資": latest(False, d), "iDeCo": latest(True, d)} for d in sorted(by)]
+    out = [{"日付": d, **{k: by[d][k] for k in ROLES}, "投資": latest("投資", d), "投資_NISA": latest("NISA", d) if latest("投資", d) != "" else "",
+            "iDeCo": latest("iDeCo", d)} for d in sorted(by)]
     return out, funds[max(funds)] if funds else {}
 
 
