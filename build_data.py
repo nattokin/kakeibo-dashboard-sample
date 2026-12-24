@@ -8,8 +8,9 @@
   source/meisai/*.csv   家計簿の明細（必須）
   source/balances.csv   口座ごとの残高
   source/salary.csv     給与
-  source/invest.csv     投資の元本と評価額
-  source/holdings.csv   保有している銘柄
+  source/trades.csv     投資の買付と売却の記録
+  source/invest.csv     投資の口座ごとの評価額
+  source/holdings.csv   保有している銘柄の評価額
   source/texts.csv      ページの説明文・凡例の名前
 どの取引・口座を何として数えるかは rules.json に書く。明細のほかはなくてもよく、その場合は関係する表やグラフが空になる。
 
@@ -311,9 +312,8 @@ def balances(rows, invest, rules):
             funds[d][rule["fund"]] += num(r["金額"])
     value = defaultdict(dict)  # (iDeCoか, 年月) → {日付: 評価額}
     for r in invest:
-        if r["評価額"] != "":
-            v = value[r["口座"] in rules.get("ideco_accounts", []), r["日付"][:7]]
-            v[r["日付"]] = v.get(r["日付"], 0) + num(r["評価額"])
+        v = value[r["口座"] in rules.get("ideco_accounts", []), r["日付"][:7]]
+        v[r["日付"]] = v.get(r["日付"], 0) + num(r["評価額"])
 
     def latest(ideco, d):
         v = {k: x for k, x in value[ideco, d[:7]].items() if k <= d}
@@ -333,33 +333,75 @@ def annual_rate(flows, end, value):
     return round((lo - 1) * 100, 1)
 
 
-def performance(rows):
-    """投資の元本と値上がり。評価額が空の月は元本だけを使い、始めてからの年率に反映する"""
-    cost, value = defaultdict(int), {}
+class Ledger:
+    """買付と売却の記録から、銘柄ごとの取得額を出す。売った分は、それまでの平均の取得額で差し引く"""
+
+    def __init__(self, trades):
+        self.left = sorted(trades, key=lambda t: (t["日付"], t["取引"] == "売却"))
+        self.cost, self.units = defaultdict(float), defaultdict(float)
+
+    def until(self, day):
+        """day までの取引を反映して、取得額の合計を返す"""
+        while self.left and self.left[0]["日付"] <= day:
+            t = self.left.pop(0)
+            k, n = (t["口座"], t["銘柄"]), float(t["数量"].replace(",", ""))
+            if t["取引"] == "買付":
+                self.cost[k] += num(t["金額"])
+                self.units[k] += n
+            else:
+                if n <= 0 or n > self.units[k] + 1e-6:
+                    raise SystemExit(f"trades.csv: {t['日付']} の {t['銘柄']} の売却の数量が、持っている数量（{round(self.units[k], 4):,}）と合いません")
+                self.cost[k] *= 1 - n / self.units[k]
+                self.units[k] -= n
+        return round(sum(self.cost.values()))
+
+
+def load_trades(path):
+    rows = [{**t, "日付": iso(t["日付"])} for t in read_optional(path, ["日付", "口座", "銘柄", "取引", "数量", "金額"])]
+    for t in rows:
+        if t["取引"] not in ("買付", "売却"):
+            raise SystemExit(f"{path}: 取引は「買付」か「売却」で書いてください: {t['取引']}")
+    return rows
+
+
+def performance(rows, trades):
+    """投資の元本（取得額）と値上がり、年ごとの成績、年率"""
+    value = defaultdict(int)
     for r in rows:
-        cost[r["日付"]] += num(r["元本"])
-        if r["評価額"] != "":
-            value[r["日付"]] = value.get(r["日付"], 0) + num(r["評価額"])
-    days = sorted(cost)
-    months = [{"日付": d, "元本": cost[d], "値上がり": value[d] - cost[d]} for d in days if d in value]
-    if not months:
+        value[r["日付"]] += num(r["評価額"])
+    if not value or not trades:
         return [], [], {}
-    added = {b: cost[b] - (cost[a] if a else 0) for a, b in zip([None] + days, days)}
+    ledger = Ledger(trades)
+    cost = {d: ledger.until(d) for d in sorted(value)}
+    months = [{"日付": d, "元本": cost[d], "値上がり": value[d] - cost[d]} for d in cost]
     start, end = months[0]["日付"], months[-1]["日付"]
+    flows = [(t["日付"], num(t["金額"]) * (1 if t["取引"] == "買付" else -1)) for t in trades if t["日付"] <= end]
     years, prev = [], start
-    for y in sorted({m["日付"][:4] for m in months[1:]}):
-        ds = [m["日付"] for m in months[1:] if m["日付"][:4] == y]
-        e, n = ds[-1], int(ds[-1][5:7])
-        put, gain = cost[e] - cost[prev], (value[e] - cost[e]) - (value[prev] - cost[prev])
+    for y in sorted({d[:4] for d in cost if d > start}):
+        e = max(d for d in cost if d[:4] == y)
+        put = [(d, a) for d, a in flows if prev < d <= e]
+        gain = value[e] - value[prev] - sum(a for _, a in put)
         # 積み立てた額には、その年に入っていた期間の割合で重みを付ける（途中の年は1年あたりに直さない）
-        base = value[prev] + sum(added[d] * (n + 1 - int(d[5:7])) / n for d in ds)
-        years.append({"年": y, "年初の評価額": value[prev], "積み立てた額": put, "値上がり": gain, "利回り": round(gain / base * 100, 1) if base else ""})
+        n = int(e[5:7])
+        base = value[prev] + sum(a * (n + 1 - int(d[5:7])) / n for d, a in put)
+        years.append({"年": y, "年初の評価額": value[prev], "積み立てた額": sum(a for _, a in put), "値上がり": gain, "利回り": round(gain / base * 100, 1) if base else ""})
         prev = e
-    after = [(d, added[d]) for d in days if start < d <= end]
-    info = {"投資の最初の買付": days[0], "投資の始めてからの年率": annual_rate([(d, added[d]) for d in days if d <= end], end, value[end])}
+    info = {"投資の最初の買付": min(t["日付"] for t in trades), "投資の始めてからの年率": annual_rate(flows, end, value[end])}
     if start < end:
-        info["投資の年率"] = annual_rate([(start, value[start])] + after, end, value[end])
+        info["投資の年率"] = annual_rate([(start, value[start])] + [(d, a) for d, a in flows if d > start], end, value[end])
     return months, years, info
+
+
+def fund_costs(holdings, trades):
+    """保有銘柄の表に、買付の記録から出した取得額を足す"""
+    if not holdings or not trades:
+        return []
+    ledger = Ledger(trades)
+    ledger.until("9999-12-31")
+    for h in holdings:
+        if (h["口座"], h["銘柄"]) not in ledger.cost:
+            raise SystemExit(f"holdings.csv の {h['口座']}・{h['銘柄']} の買付が trades.csv にありません（口座と銘柄の名前をそろえてください）")
+    return [{**h, "取得額": round(ledger.cost[h["口座"], h["銘柄"]])} for h in holdings]
 
 
 def salaries(rows):
@@ -384,7 +426,8 @@ def build(source, rules):
     this = int(today[:4])
     years = [y for y in sorted({r["年"] for r in rows}) if y >= rules["years_from"]]
 
-    invest = [{**r, "日付": iso(r["日付"])} for r in read_optional(source / "invest.csv", ["日付", "口座", "元本", "評価額"])]
+    invest = [{**r, "日付": iso(r["日付"])} for r in read_optional(source / "invest.csv", ["日付", "口座", "評価額"])]
+    trades = load_trades(source / "trades.csv")
     assets, fund_balance = balances(read_optional(source / "balances.csv", ["日付", "金融機関", "種類", "金額"]), invest, rules)
     salary = read_optional(source / "salary.csv", ["年月", "種別", "総支給額", "差引支給額", "社会保険料", "所得税", "住民税"])
 
@@ -396,9 +439,9 @@ def build(source, rules):
     look.update(more)
     out["reserve"], out["reservesum"] = reserves(spend, moves, rules, this, fund_balance)
     out["assets"] = assets
-    out["invest"], out["investyear"], more = performance(invest)
+    out["invest"], out["investyear"], more = performance(invest, trades)
     look.update(more)
-    out["funds"] = read_optional(source / "holdings.csv", COLS["funds"])
+    out["funds"] = fund_costs(read_optional(source / "holdings.csv", ["口座", "分類", "銘柄", "評価額"]), trades)
     out["salary"], out["monthly"] = salaries(salary)
     out["outlook"] = [{"項目": k, "値": v} for k, v in look.items()]
     words = {"今年": str(this), "最初の年": str(years[0]), "基準日": f"{int(today[5:7])}/{int(today[8:])}"}  # 文章の中の {今年} などを置き換える
