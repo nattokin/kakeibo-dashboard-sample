@@ -13,7 +13,6 @@ label-purpose,メイン銀行の目的別口座
 label-inv,投資（ふたり分）
 label-living,生活費の口座（代表口座・返済用口座・その他の銀行・手元の現金）
 label-debt,負債（ローン・カード未払い）
-label-loan-acct,ローン口座
 label-loan-left,ローンの残り
 sim-monthly,60000
 note-now,「いつも」は直近12か月の、同じ日までの平均です。月末の見込みは、今日までの実績にいつもの残りの支出を足したものです。

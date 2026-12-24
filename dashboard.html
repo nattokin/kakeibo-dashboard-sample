@@ -262,7 +262,7 @@
     <h3 class="kk-h">残高の一覧</h3>
     <div class="kk-tablewrap">
       <table data-source="assets" data-row-key="日付">
-        <thead><tr><th data-field="日付">時点</th><th data-field="現預金">現預金</th><th data-field="生活費の口座">生活費の口座</th><th data-field="目的別口座">目的別口座</th><th data-field="電子マネーなど">電子マネーなど</th><th data-field="使えるお金">カード未払いを引いた残り</th><th data-field="生活防衛・定期">生活防衛資金</th><th data-field="投資">投資</th><th data-field="iDeCo">iDeCo</th><th data-field="負債">負債</th><th data-field="純資産_投資除く">純資産（投資を除く）</th><th data-field="純資産">純資産</th></tr></thead>
+        <thead><tr><th data-field="日付">時点</th><th data-field="現預金">現預金</th><th data-field="生活費の口座">生活費の口座</th><th data-field="目的別口座">目的別口座</th><th data-field="電子マネーなど">電子マネーなど</th><th data-field="使えるお金">カード未払いを引いた残り</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="投資">投資</th><th data-field="iDeCo">iDeCo</th><th data-field="負債">負債</th><th data-field="純資産_投資除く">純資産（投資を除く）</th><th data-field="純資産">純資産</th></tr></thead>
         <tbody data-draw="assettable"></tbody>
       </table>
     </div>
@@ -711,7 +711,7 @@ dash.calc('growth_cat', {
   const AK = [['投資', (r) => r.投資], ['iDeCo', (r) => r.iDeCo], ['防衛', (r) => r.防衛], ['生活', (r) => r.生活], ['目的', (r) => r.目的], ['他', (r) => r.他]];
   const assetRows = (d) => d.data.map((r) => {
     const n = (k) => kkNum(r[k]);
-    return { dt: d3.utcParse('%Y-%m-%d')(r['日付']), day: r['日付'], 投資: n('投資'), iDeCo: n('iDeCo'), 防衛: n('生活防衛・定期'), 生活: n('生活費の口座'), 目的: n('目的別口座'), 他: n('ポイント') + n('電子マネーなど'),
+    return { dt: d3.utcParse('%Y-%m-%d')(r['日付']), day: r['日付'], 投資: n('投資'), iDeCo: n('iDeCo'), 防衛: n('生活防衛資金'), 生活: n('生活費の口座'), 目的: n('目的別口座'), 他: n('ポイント') + n('電子マネーなど'),
       借入: n('借入残高'), カード: n('カード未払'), 負債: n('負債'), 純資産: n('純資産'), 現預金: n('現預金'), 使える: n('使えるお金'), hasInv: r['投資'] !== '' && r['投資'] != null };
   });
   dash.draw('assets', (el) => {
@@ -761,7 +761,7 @@ dash.calc('growth_cat', {
     const K = [['生活', 0, '生活費の口座'], ['目的', 3, kkT('label-purpose') ?? '目的別口座'], ['電子', 2, '電子マネーなど'], ['防衛', 1, '生活防衛資金']].filter((k) => window.kkShowDef || k[0] !== '防衛');
     const rows = d.data.map((r) => {
       const n = (k) => kkNum(r[k]);
-      const o = { day: r['日付'], ym: r['日付'].slice(0, 7), 生活: n('生活費の口座'), 目的: n('目的別口座'), 電子: n('電子マネーなど'), 防衛: n('生活防衛・定期') };
+      const o = { day: r['日付'], ym: r['日付'].slice(0, 7), 生活: n('生活費の口座'), 目的: n('目的別口座'), 電子: n('電子マネーなど'), 防衛: n('生活防衛資金') };
       o.tot = d3.sum(K, (k) => o[k[0]]);
       return o;
     });
@@ -937,8 +937,8 @@ dash.calc('growth_cat', {
     const a = dash.data('assets');
     if (a.status !== 'ok') return null;
     const r = a.data[a.data.length - 1];
-    const cash = kkNum(r['生活費の口座']) + kkNum(r['カード未払']) + kkNum(r['生活防衛・定期']);
-    return { cash, def: kkNum(r['生活防衛・定期']), inv: kkNum(r['投資']) || 0, day: r['日付'] };
+    const cash = kkNum(r['生活費の口座']) + kkNum(r['カード未払']) + kkNum(r['生活防衛資金']);
+    return { cash, def: kkNum(r['生活防衛資金']), inv: kkNum(r['投資']) || 0, day: r['日付'] };
   };
   const fmtMonths = (mo) => (mo >= 24 ? `約${(mo / 12).toFixed(1)}年` : `約${mo.toFixed(1)}か月`);
   const minRedraw = () => { dash.draw('mintable'); dash.draw('minval'); dash.draw('runway'); };
