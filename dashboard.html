@@ -88,14 +88,14 @@
   <h2 class="kk-part-h" id="head-year">年間の収支</h2>
   <div class="kk-tiles" id="tiles-year">
     <div class="kk-card" id="tile-surplus" data-embeddable>
-      <h3>家計の黒字（2026年、<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=基準日">—</span>まで、標準の見方）</h3>
-      <div class="kk-big"><span data-draw="t-sur" data-source="views" data-field="収支_標準" data-where="年=2026">—</span>円</div>
-      <div class="kk-sub">黒字率 <span data-draw="t-sur-r" data-source="views" data-field="黒字率_標準" data-where="年=2026">—</span>%（前年 <span data-draw="t-sur-r25" data-source="views" data-field="黒字率_標準" data-where="年=2025">—</span>%）</div>
+      <h3>家計の黒字（<span data-draw="now" data-source="views_now" data-field="年" data-row="0">—</span>年、<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=基準日">—</span>まで、標準の見方）</h3>
+      <div class="kk-big"><span data-draw="nowyen" data-source="views_now" data-field="収支_標準" data-row="0">—</span>円</div>
+      <div class="kk-sub">黒字率 <span data-draw="now" data-source="views_now" data-field="黒字率_標準" data-row="0">—</span>%（前年 <span data-draw="now" data-source="views_now" data-field="前年の黒字率_標準" data-row="0">—</span>%）</div>
     </div>
     <div class="kk-card" id="tile-cash" data-embeddable>
-      <h3>黒字（2026年、投資を支出とみなす見方）</h3>
-      <div class="kk-big"><span data-draw="t-cash" data-source="views" data-field="収支_投資込み" data-where="年=2026">—</span>円</div>
-      <div class="kk-sub">黒字率 <span data-draw="t-cash-r" data-source="views" data-field="黒字率_投資込み" data-where="年=2026">—</span>%（前年 <span data-draw="t-cash-r25" data-source="views" data-field="黒字率_投資込み" data-where="年=2025">—</span>%）</div>
+      <h3>黒字（<span data-draw="now" data-source="views_now" data-field="年" data-row="0">—</span>年、投資を支出とみなす見方）</h3>
+      <div class="kk-big"><span data-draw="nowyen" data-source="views_now" data-field="収支_投資込み" data-row="0">—</span>円</div>
+      <div class="kk-sub">黒字率 <span data-draw="now" data-source="views_now" data-field="黒字率_投資込み" data-row="0">—</span>%（前年 <span data-draw="now" data-source="views_now" data-field="前年の黒字率_投資込み" data-row="0">—</span>%）</div>
     </div>
     <div class="kk-card" id="tile-forecast" data-embeddable><h3>今年の黒字の見込み</h3><div class="kk-big">約<span data-draw="ov" data-key="年の黒字見込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=年の黒字見込み">—</span>円</div><div class="kk-sub">前年 <span data-draw="ov" data-key="前年の黒字" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=前年の黒字">—</span>円 ／ 投資を支出とみなすと 約<span data-draw="ov" data-key="年の黒字見込み_投資込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=年の黒字見込み_投資込み">—</span>円（前年 <span data-draw="ov" data-key="前年の黒字_投資込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=前年の黒字_投資込み">—</span>円）</div></div>
   </div>
@@ -193,10 +193,10 @@
 
   <section class="kk-card" id="sec-expense" data-embeddable>
     <h3 class="kk-h">支出の内訳（年間）</h3>
-    <p class="kk-note">大項目ごとの年間支出。右端は2022年から2026年への増減。</p>
+    <p class="kk-note">大項目ごとの年間支出。右端は最初の年からいちばん新しい年への増減。</p>
     <div class="kk-tablewrap">
-      <table data-source="expense_long growth_cat" data-row-key="項目">
-        <thead><tr><th data-field="項目">項目</th><th data-field="2022">2022</th><th data-field="2023">2023</th><th data-field="2024">2024</th><th data-field="2025">2025</th><th data-field="2026">2026</th><th data-field="増減" data-source="growth_cat">2022→2026</th></tr></thead>
+      <table data-source="expense expense_long growth_cat" data-row-key="項目">
+        <thead data-draw="exphead"></thead>
         <tbody data-draw="exptable"></tbody>
       </table>
     </div>
@@ -271,23 +271,23 @@
 
   <section class="kk-part" id="part-salary" aria-labelledby="head-salary">
   <h2 class="kk-part-h" id="head-salary">給与</h2>
-  <p class="kk-lede" id="lede">額面年収は2021年の<b data-draw="g21" data-source="salary_all" data-field="額面年収" data-where="年=2021">—</b>円から2026年は<b data-draw="g26" data-source="salary_all" data-field="額面年収" data-where="年=2026">—</b>円へ<b data-draw="ggrow" data-source="growth" data-field="額面の伸び" data-row="0">—</b>増えました。手取りの伸びは<b data-draw="ngrow" data-source="growth" data-field="手取りの伸び" data-row="0">—</b>にとどまり、税と社会保険の負担が増えた分だけ差が開いています。</p>
+  <p class="kk-lede" id="lede">額面年収は<span data-draw="now" data-source="salary_now" data-field="最初の年" data-row="0">—</span>年の<b data-draw="nowyen" data-source="salary_now" data-field="最初の額面年収" data-row="0">—</b>円から<span data-draw="now" data-source="salary_now" data-field="年" data-row="0">—</span>年は<b data-draw="nowyen" data-source="salary_now" data-field="額面年収" data-row="0">—</b>円へ<b data-draw="now" data-source="salary_now" data-field="額面の伸び" data-row="0">—</b>増えました。手取りの伸びは<b data-draw="now" data-source="salary_now" data-field="手取りの伸び" data-row="0">—</b>にとどまり、税と社会保険の負担が増えた分だけ差が開いています。</p>
 
   <div class="kk-tiles" id="tiles">
     <div class="kk-card" id="tile-gross" data-embeddable>
-      <h3>額面年収（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-gross" data-source="salary_all" data-field="額面年収" data-where="年=2026">—</span>円</div>
-      <div class="kk-sub">前年から <span data-draw="t-gross-d" data-source="yoy" data-field="額面" data-row="0">—</span></div>
+      <h3>額面年収（<span data-draw="now" data-source="salary_now" data-field="年" data-row="0">—</span>年）</h3>
+      <div class="kk-big"><span data-draw="nowyen" data-source="salary_now" data-field="額面年収" data-row="0">—</span>円</div>
+      <div class="kk-sub">前年から <span data-draw="nowdiff" data-source="salary_now" data-field="額面の前年差" data-row="0">—</span></div>
     </div>
     <div class="kk-card" id="tile-net" data-embeddable>
-      <h3>手取り（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-net" data-source="salary_all" data-field="手取り" data-where="年=2026">—</span>円</div>
-      <div class="kk-sub">前年から <span data-draw="t-net-d" data-source="yoy" data-field="手取り" data-row="0">—</span></div>
+      <h3>手取り（<span data-draw="now" data-source="salary_now" data-field="年" data-row="0">—</span>年）</h3>
+      <div class="kk-big"><span data-draw="nowyen" data-source="salary_now" data-field="手取り" data-row="0">—</span>円</div>
+      <div class="kk-sub">前年から <span data-draw="nowdiff" data-source="salary_now" data-field="手取りの前年差" data-row="0">—</span></div>
     </div>
     <div class="kk-card" id="tile-rate" data-embeddable>
-      <h3>手取り率（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-rate" data-source="salary_all" data-field="手取り率" data-where="年=2026">—</span>%</div>
-      <div class="kk-sub">2021年は <span data-draw="t-rate21" data-source="salary_all" data-field="手取り率" data-where="年=2021">—</span>%</div>
+      <h3>手取り率（<span data-draw="now" data-source="salary_now" data-field="年" data-row="0">—</span>年）</h3>
+      <div class="kk-big"><span data-draw="now" data-source="salary_now" data-field="手取り率" data-row="0">—</span>%</div>
+      <div class="kk-sub"><span data-draw="now" data-source="salary_now" data-field="最初の年" data-row="0">—</span>年は <span data-draw="now" data-source="salary_now" data-field="最初の手取り率" data-row="0">—</span>%</div>
     </div>
   </div>
 
@@ -331,7 +331,7 @@
     <div class="kk-tiles">
       <div class="kk-card"><h3>最低生活費（月額）</h3><div class="kk-big"><span id="min-month" data-draw="minval" data-source="minimum assets salary">—</span>円</div><div class="kk-sub">年額 <span id="min-year" data-draw="minval" data-source="minimum assets salary">—</span>円</div></div>
       <div class="kk-card"><h3>今の生活費（月額）</h3><div class="kk-big"><span id="min-all" data-draw="minval" data-source="minimum assets salary">—</span>円</div><div class="kk-sub">最低生活費は今の <span id="min-ratio" data-draw="minval" data-source="minimum assets salary">—</span></div></div>
-      <div class="kk-card"><h3>手取りに対する割合</h3><div class="kk-big"><span id="min-take" data-draw="minval" data-source="minimum assets salary">—</span></div><div class="kk-sub">2026年の手取り 月 <span id="min-net" data-draw="minval" data-source="minimum assets salary">—</span>円（賞与込みの平均）</div></div>
+      <div class="kk-card"><h3>手取りに対する割合</h3><div class="kk-big"><span id="min-take" data-draw="minval" data-source="minimum assets salary">—</span></div><div class="kk-sub"><span id="min-net-year" data-draw="minval" data-source="minimum assets salary">—</span>年の手取り 月 <span id="min-net" data-draw="minval" data-source="minimum assets salary">—</span>円（賞与込みの平均）</div></div>
       <div class="kk-card"><h3>生活防衛資金で暮らせる期間</h3><div class="kk-big"><span id="min-def" data-draw="minval" data-source="minimum assets salary">—</span></div><div class="kk-sub">生活防衛資金 <span id="min-def-amt" data-draw="minval" data-source="minimum assets salary">—</span>円 ／ 今の生活費なら <span id="min-def-all" data-draw="minval" data-source="minimum assets salary">—</span></div></div>
       <div class="kk-card"><h3>現金だけで暮らせる期間</h3><div class="kk-big"><span id="min-runway" data-draw="minval" data-source="minimum assets salary">—</span></div><div class="kk-sub">今の生活費なら <span id="min-runway-all" data-draw="minval" data-source="minimum assets salary">—</span></div></div>
     </div>
@@ -534,27 +534,38 @@ document.querySelectorAll('#dash-root .kk').forEach((el) => {
 </script>
 
 <script>
-dash.calc('growth', {
-  title: '2021年→2026年の伸び',
-  description: '額面年収と手取りの、2021年から2026年への伸び率',
-  inputs: ['salary'],
-  fn: (salary) => {
-    const n = (v) => +String(v).replace(/,/g, '');
-    const a = salary.find((r) => r['年'] === '2021'), b = salary.find((r) => r['年'] === '2026');
-    if (!a || !b) return [];
-    const pct = (x, y) => Math.round((n(y) / n(x) - 1) * 1000) / 10 + '%';
-    return [{ '額面の伸び': pct(a['額面年収'], b['額面年収']), '手取りの伸び': pct(a['手取り'], b['手取り']) }];
+dash.calc('views_now', {
+  title: 'いちばん新しい年の黒字',
+  description: '家計の収支のうち、いちばん新しい年の黒字と黒字率、前年の黒字率（標準と、投資を支出とみなす見方）',
+  inputs: ['kakeibo'],
+  fn: (kakeibo) => {
+    const last = kakeibo[kakeibo.length - 1];
+    if (!last) return [];
+    const prev = kakeibo.find((r) => +r['年'] === +last['年'] - 1);
+    const n = (r, k) => +(r[k] || 0);
+    const calc = (r) => {
+      const 収入 = n(r, '収入'), 標準 = 収入 - n(r, '支出') - n(r, '目的別資金からの戻し'), 投資込み = 標準 - n(r, '投資積立');
+      const pct = (v) => (収入 ? ((v / 収入) * 100).toFixed(1) : '');
+      return { 標準, 投資込み, 標準率: pct(標準), 投資込み率: pct(投資込み) };
+    };
+    const a = calc(last), b = prev ? calc(prev) : {};
+    return [{ 年: last['年'], 収支_標準: a.標準, 黒字率_標準: a.標準率, 前年の黒字率_標準: b.標準率 ?? '', 収支_投資込み: a.投資込み, 黒字率_投資込み: a.投資込み率, 前年の黒字率_投資込み: b.投資込み率 ?? '' }];
   },
 });
-dash.calc('yoy', {
-  title: '2025年→2026年の増減',
-  description: '額面年収と手取りの前年からの増減額',
+dash.calc('salary_now', {
+  title: 'いちばん新しい年の年収',
+  description: '額面年収と手取りの、いちばん新しい年の額・最初の年からの伸び率・前年からの増減額',
   inputs: ['salary'],
   fn: (salary) => {
-    const n = (v) => +String(v).replace(/,/g, '');
-    const a = salary.find((r) => r['年'] === '2025'), b = salary.find((r) => r['年'] === '2026');
-    if (!a || !b) return [];
-    return [{ '額面': n(b['額面年収']) - n(a['額面年収']), '手取り': n(b['手取り']) - n(a['手取り']) }];
+    const a = salary[0], b = salary[salary.length - 1];
+    if (!b) return [];
+    const p = salary.find((r) => +r['年'] === +b['年'] - 1);
+    const n = (r, k) => +String(r[k]).replace(/,/g, '');
+    const grow = (k) => (n(a, k) ? Math.round((n(b, k) / n(a, k) - 1) * 1000) / 10 + '%' : '');
+    const rate = (r) => (n(r, '額面年収') ? ((n(r, '手取り') / n(r, '額面年収')) * 100).toFixed(1) : '');
+    const diff = (k) => (p ? n(b, k) - n(p, k) : '');
+    return [{ 年: b['年'], 額面年収: n(b, '額面年収'), 手取り: n(b, '手取り'), 手取り率: rate(b), 額面の前年差: diff('額面年収'), 手取りの前年差: diff('手取り'),
+      最初の年: a['年'], 最初の額面年収: n(a, '額面年収'), 最初の手取り率: rate(a), 額面の伸び: grow('額面年収'), 手取りの伸び: grow('手取り') }];
   },
 });
 dash.calc('expense_long', {
@@ -571,13 +582,13 @@ dash.calc('expense_long', {
   },
 });
 dash.calc('growth_cat', {
-  title: '支出の増減（2022→2026）',
-  description: '項目ごとの2026年の支出から2022年の支出を引いた額',
+  title: '支出の増減（最初の年→いちばん新しい年）',
+  description: '項目ごとの、いちばん新しい年の支出から最初の年の支出を引いた額',
   inputs: ['expense'],
   fn: (expense) => {
     const n = (v) => +String(v).replace(/,/g, '');
-    const a = expense.find((r) => r['年'] === '2022'), b = expense.find((r) => r['年'] === '2026');
-    if (!a || !b) return [];
+    const a = expense[0], b = expense[expense.length - 1];
+    if (!a) return [];
     return Object.keys(a).filter((k) => k !== '年').map((k) => ({ '項目': k, '増減': n(b[k]) - n(a[k]) }));
   },
 });
@@ -585,38 +596,18 @@ dash.calc('growth_cat', {
 
 <script>
 (() => {
-  const cell = (src, year, field, fmt) => (el) => {
-    const d = dash.data(src);
+  // いちばん新しい年の値（views_now・salary_now は1行だけ）。どの値を出すかは要素の data-source と data-field
+  const now = (fmt, cls) => (el) => {
+    const d = dash.data(el.dataset.source);
     el.classList.toggle('dash-skeleton', d.status === 'loading');
-    const r = d.status === 'ok' ? d.data.find((x) => x['年'] === year) : null;
-    el.textContent = r ? fmt(r[field]) : '—';
+    const r = d.status === 'ok' && d.data ? d.data[0] : null, v = r ? r[el.dataset.field] : '';
+    const has = v !== '' && v != null;
+    el.textContent = has ? fmt(v) : '—';
+    if (cls) { el.classList.toggle('kk-good', has && v > 0); el.classList.toggle('kk-bad', has && v < 0); }
   };
-  const yen = (v) => kkYen(kkNum(v));
-  const pct = (v) => String(v);
-  dash.draw('g21', cell('salary_all', '2021', '額面年収', yen));
-  dash.draw('g26', cell('salary_all', '2026', '額面年収', yen));
-  dash.draw('t-gross', cell('salary_all', '2026', '額面年収', yen));
-  dash.draw('t-net', cell('salary_all', '2026', '手取り', yen));
-  dash.draw('t-rate', cell('salary_all', '2026', '手取り率', pct));
-  dash.draw('t-rate21', cell('salary_all', '2021', '手取り率', pct));
-  dash.draw('t-sur', cell('views', '2026', '収支_標準', yen));
-  dash.draw('t-sur-r', cell('views', '2026', '黒字率_標準', pct));
-  dash.draw('t-sur-r25', cell('views', '2025', '黒字率_標準', pct));
-  dash.draw('t-cash', cell('views', '2026', '収支_投資込み', yen));
-  dash.draw('t-cash-r', cell('views', '2026', '黒字率_投資込み', pct));
-  dash.draw('t-cash-r25', cell('views', '2025', '黒字率_投資込み', pct));
-  const calcCell = (src, field, fmt, cls) => (el) => {
-    const d = dash.data(src);
-    el.classList.toggle('dash-skeleton', d.status === 'loading');
-    const r = d.status === 'ok' && d.data ? d.data[0] : null;
-    el.textContent = r ? fmt(r[field]) : '—';
-    if (cls) { el.classList.toggle('kk-good', !!r && r[field] > 0); el.classList.toggle('kk-bad', !!r && r[field] < 0); }
-  };
-  const signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + kkYen(Math.abs(v)) + '円';
-  dash.draw('ggrow', calcCell('growth', '額面の伸び', String));
-  dash.draw('ngrow', calcCell('growth', '手取りの伸び', String));
-  dash.draw('t-gross-d', calcCell('yoy', '額面', signed, true));
-  dash.draw('t-net-d', calcCell('yoy', '手取り', signed, true));
+  dash.draw('now', now(String));
+  dash.draw('nowyen', now((v) => kkYen(kkNum(v))));
+  dash.draw('nowdiff', now((v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + kkYen(Math.abs(v)) + '円', true));
 })();
 </script>
 
@@ -689,8 +680,8 @@ dash.calc('growth_cat', {
     const rows = d.data.map((r) => ({ d: d3.utcParse('%Y-%m')(r['年月']), ym: r['年月'], v: kkNum(r['月給']) }));
     const W = el.clientWidth, H = 260, m = { t: 14, r: 12, b: 26, l: 44 };
     const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
-    const yS = d3.scaleLinear([300000, 600000], [H - m.b, m.t]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年1月から2026年12月までの月給（総支給）の折れ線グラフ');
+    const yS = d3.scaleLinear([Math.floor(d3.min(rows, (r) => r.v) / 100000) * 100000, Math.ceil((d3.max(rows, (r) => r.v) + 1) / 100000) * 100000], [H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].ym.slice(0, 4)}年${+rows[0].ym.slice(5, 7)}月から${rows[rows.length - 1].ym.slice(0, 4)}年${+rows[rows.length - 1].ym.slice(5, 7)}月までの月給（総支給）の折れ線グラフ`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(W < 500 ? 2 : 1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
     svg.append('path').datum(rows).attr('fill', 'none').style('stroke', kkC.cash).attr('stroke-width', 2).attr('d', d3.line((r) => x(r.d), (r) => yS(r.v)));
@@ -731,7 +722,7 @@ dash.calc('growth_cat', {
     const x0 = d3.scaleBand(rows.map((r) => r.y), [m.l, W - m.r]).padding(0.25);
     const x1 = d3.scaleBand(keys, [0, x0.bandwidth()]).padding(0.08);
     const yS = d3.scaleLinear([0, d3.max(rows, (r) => Math.max(r.収入, r.支出)) * 1.05], [H - m.b, m.t]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2022年から2026年の家計の収入と支出の棒グラフと、各年の黒字率（選んだ見方による）');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].y}年から${rows[rows.length - 1].y}年の家計の収入と支出の棒グラフと、各年の黒字率（選んだ見方による）`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((t) => t / 10000 + '万')).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickSizeOuter(0));
     const t = tip(el);
@@ -773,7 +764,7 @@ dash.calc('growth_cat', {
     const lo = Math.min(0, d3.min(st, (s) => d3.min(s, (p) => p[0])));
     const hi = d3.max(st, (s) => d3.max(s, (p) => p[1]));
     const yS = d3.scaleLinear([lo < 0 ? lo * 1.15 : 0, hi * 1.08], [H - m.b, m.t]);
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2022年から2026年の黒字を、投資の積立・生活防衛資金・教育資金・目的別資金・自由に使える現金に分け、収入に対する割合で積み上げた棒グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].y}年から${rows[rows.length - 1].y}年の黒字を、投資の積立・生活防衛資金・教育資金・目的別資金・自由に使える現金に分け、収入に対する割合で積み上げた棒グラフ`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
     // 年の目盛りはマイナスの棒と重ならないようグラフの下端に置き、0%には線を引く
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
@@ -836,7 +827,7 @@ dash.calc('growth_cat', {
     const hi = d3.max(rows, (r) => r.投資 + r.iDeCo + r.防衛 + r.生活 + r.目的 + r.他);
     const lo = d3.min(rows, (r) => r.負債);
     const yS = d3.scaleLinear([lo * 1.05, hi * 1.05], [H - m.b, m.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2023年12月から2026年12月までの、投資・iDeCo・生活防衛資金・生活資金などの資産と、借入・カード未払いの負債の積み上げ面グラフと、純資産の折れ線');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].day.slice(0, 4)}年${+rows[0].day.slice(5, 7)}月から${rows[rows.length - 1].day.slice(0, 4)}年${+rows[rows.length - 1].day.slice(5, 7)}月までの、投資・iDeCo・生活防衛資金・生活資金などの資産と、借入・カード未払いの負債の積み上げ面グラフと、純資産の折れ線`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
     const area = d3.area((p) => x(p.data.dt), (p) => yS(p[0]), (p) => yS(p[1])).curve(d3.curveMonotoneX);
@@ -878,7 +869,7 @@ dash.calc('growth_cat', {
     const W = el.clientWidth, H = 320, mg = { t: 16, r: 8, b: 26, l: 48 };
     const x = d3.scaleBand(rows.map((r) => r.ym), [mg.l, W - mg.r]).padding(0.15);
     const yS = d3.scaleLinear([0, d3.max(rows, (r) => r.tot) * 1.05], [H - mg.b, mg.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの月末の現預金を、生活資金・目的別資金・電子マネーなど・生活防衛資金に分けて積み上げた棒グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].day.slice(0, 4)}年${+rows[0].day.slice(5, 7)}月から${rows[rows.length - 1].day.slice(0, 4)}年${+rows[rows.length - 1].day.slice(5, 7)}月までの月末の現預金を、生活資金・目的別資金・電子マネーなど・生活防衛資金に分けて積み上げた棒グラフ`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(yS).ticks(6).tickSize(-(W - mg.l - mg.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.ym).filter((ym) => ym.endsWith('-01'))).tickFormat((ym) => ym.slice(0, 4)).tickSizeOuter(0));
     const st = d3.stack().keys(K.map((k) => k[0])).offset(d3.stackOffsetDiverging)(rows);
@@ -908,7 +899,7 @@ dash.calc('growth_cat', {
     const W = el.clientWidth, H = 310, m = { t: 46, r: 12, b: 26, l: 48 };
     const x = d3.scaleUtc(d3.extent(rows, (r) => r.dt), [m.l, W - m.r]);
     const yS = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.残る)), d3.max(rows, (r) => r.現預金) * 1.05], [H - m.b, m.t]).nice();
-    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '2021年10月から2026年12月までの、現預金・生活資金・カード未払いを払った後に残る額の折れ線と、カード未払いの面グラフ');
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${rows[0].day.slice(0, 4)}年${+rows[0].day.slice(5, 7)}月から${rows[rows.length - 1].day.slice(0, 4)}年${+rows[rows.length - 1].day.slice(5, 7)}月までの、現預金・生活資金・カード未払いを払った後に残る額の折れ線と、カード未払いの面グラフ`);
     svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yS).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => (v >= 1e8 ? v / 1e8 + '億' : v / 10000 + '万'))).call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0)).call((g) => g.select('.domain').remove());
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yS(0)).attr('y2', yS(0)).style('stroke', 'var(--cds-chart-axis)');
@@ -1072,13 +1063,14 @@ dash.calc('growth_cat', {
     if (!st || !c) return;
     const mMin = st.min / 12, mAll = st.all / 12;
     const sal = dash.data('salary');
-    const net = sal.status === 'ok' ? kkNum((sal.data.find((r) => String(r['年']) === '2026') || {})['手取り']) / 12 : NaN;
+    const last = sal.status === 'ok' ? sal.data[sal.data.length - 1] : null, net = last ? kkNum(last['手取り']) / 12 : NaN; // いちばん新しい年
     const vals = {
       'min-month': kkYen(mMin),
       'min-year': kkYen(st.min),
       'min-all': kkYen(mAll),
       'min-ratio': Math.round((mMin / mAll) * 100) + '%',
       'min-take': Number.isFinite(net) && net > 0 ? Math.round((mMin / net) * 100) + '%' : '—',
+      'min-net-year': last ? last['年'] : '—',
       'min-net': Number.isFinite(net) ? kkYen(net) : '—',
       'min-def': mMin > 0 ? fmtMonths(c.def / mMin) : '—',
       'min-def-all': fmtMonths(c.def / mAll),
@@ -1452,11 +1444,13 @@ dash.calc('growth_cat', {
     tb.replaceChildren(...keys.map((k) => line(k, [k])), boldRow(line('合計', keys)));
   });
 
+  const expYears = () => { const d = dash.data('expense'); return d.status === 'ok' ? d.data.map((r) => String(r['年'])) : []; };
+  dash.draw('exphead', (el) => { const ys = expYears(); el.replaceChildren(mkRow([['項目'], ...ys.map((y) => [y]), [ys.length ? `${ys[0]}→${ys[ys.length - 1]}` : '増減']], 'th')); });
   dash.draw('exptable', (tb) => {
     const d = dash.data('expense_long'), g = dash.data('growth_cat');
     if (d.status !== 'ok' || !d.data) { tb.replaceChildren(); return; }
     const gm = new Map((g.status === 'ok' && g.data ? g.data : []).map((r) => [r['項目'], r['増減']]));
-    const years = ['2022', '2023', '2024', '2025', '2026'];
+    const years = expYears();
     tb.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');
       const td0 = document.createElement('td'); td0.textContent = r['項目']; tr.appendChild(td0);
