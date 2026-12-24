@@ -63,10 +63,10 @@
 
   <section class="kk-part" id="part-now" aria-labelledby="head-now">
   <h2 class="kk-part-h" id="head-now">今月の家計</h2>
-  <p class="kk-note" id="asof-now"><span data-draw="ov" data-key="基準日" data-fmt="month" data-source="outlook" data-field="値" data-where="項目=基準日">—</span>（<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook" data-field="値" data-where="項目=基準日">—</span>時点）</p>
+  <p class="kk-note" id="asof-now"><span data-draw="ov" data-key="基準日" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=基準日">—</span>（<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=基準日">—</span>時点）</p>
   <div class="kk-tiles">
-    <div class="kk-card" id="tile-month" data-embeddable><h3>今月の支出（ここまで）</h3><div class="kk-big"><span data-draw="ov" data-key="今月の支出" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=今月の支出">—</span>円</div><div class="kk-sub">いつもの同じ日までより <span data-draw="ovdiff" data-a="今月の支出" data-b="いつも同じ日まで" data-source="outlook">—</span></div></div>
-    <div class="kk-card" id="tile-monthend" data-embeddable><h3>月末の見込み</h3><div class="kk-big"><span data-draw="ov" data-key="月末見込み" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=月末見込み">—</span>円</div><div class="kk-sub">いつものひと月は <span data-draw="ov" data-key="ひと月の平均" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=ひと月の平均">—</span>円</div></div>
+    <div class="kk-card" id="tile-month" data-embeddable><h3>今月の支出（ここまで）</h3><div class="kk-big"><span data-draw="ov" data-key="今月の支出" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=今月の支出">—</span>円</div><div class="kk-sub">いつもの同じ日までより <span data-draw="ovdiff" data-a="今月の支出" data-b="いつも同じ日まで" data-source="outlook_all">—</span></div></div>
+    <div class="kk-card" id="tile-monthend" data-embeddable><h3>月末の見込み</h3><div class="kk-big"><span data-draw="ov" data-key="月末見込み" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=月末見込み">—</span>円</div><div class="kk-sub">いつものひと月は <span data-draw="ov" data-key="ひと月の平均" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=ひと月の平均">—</span>円</div></div>
   </div>
 
   <section class="kk-card" id="sec-now" data-embeddable>
@@ -74,7 +74,7 @@
     <p class="kk-note" data-draw="txt" data-key="note-now" data-source="texts" data-field="本文" data-where="キー=note-now">—</p>
     <div class="kk-legend"><span style="--sw: var(--kk-out)">今月ここまで</span><span style="--sw: color-mix(in srgb, var(--cds-text-secondary) 30%, transparent)">いつもの同じ日まで</span></div>
     <div class="kk-chart" data-draw="pace" data-source="pace"></div>
-    <p class="kk-note" style="margin-top: var(--cds-gap-sm)">今月の大きな支出：<span data-draw="ov" data-key="今月の大きな支出" data-fmt="text" data-source="outlook" data-field="値" data-where="項目=今月の大きな支出">—</span></p>
+    <p class="kk-note" style="margin-top: var(--cds-gap-sm)">今月の大きな支出：<span data-draw="ov" data-key="今月の大きな支出" data-fmt="text" data-source="outlook_all" data-field="値" data-where="項目=今月の大きな支出">—</span></p>
     <div class="kk-tablewrap">
       <table data-source="pace" data-row-key="項目">
         <thead><tr><th data-field="項目">項目</th><th data-field="今月">今月</th><th data-field="いつも同じ日まで">いつもの同じ日まで</th><th>差</th><th data-field="前年同じ日まで">前年の同じ日まで</th><th data-field="月末見込み">月末の見込み</th><th data-field="ひと月の平均">いつものひと月</th></tr></thead>
@@ -88,7 +88,7 @@
   <h2 class="kk-part-h" id="head-year">年間の収支</h2>
   <div class="kk-tiles" id="tiles-year">
     <div class="kk-card" id="tile-surplus" data-embeddable>
-      <h3>家計の黒字（2026年、<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook" data-field="値" data-where="項目=基準日">—</span>まで、標準の見方）</h3>
+      <h3>家計の黒字（2026年、<span data-draw="ov" data-key="基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=基準日">—</span>まで、標準の見方）</h3>
       <div class="kk-big"><span data-draw="t-sur" data-source="views" data-field="収支_標準" data-where="年=2026">—</span>円</div>
       <div class="kk-sub">黒字率 <span data-draw="t-sur-r" data-source="views" data-field="黒字率_標準" data-where="年=2026">—</span>%（前年 <span data-draw="t-sur-r25" data-source="views" data-field="黒字率_標準" data-where="年=2025">—</span>%）</div>
     </div>
@@ -97,7 +97,7 @@
       <div class="kk-big"><span data-draw="t-cash" data-source="views" data-field="収支_投資込み" data-where="年=2026">—</span>円</div>
       <div class="kk-sub">黒字率 <span data-draw="t-cash-r" data-source="views" data-field="黒字率_投資込み" data-where="年=2026">—</span>%（前年 <span data-draw="t-cash-r25" data-source="views" data-field="黒字率_投資込み" data-where="年=2025">—</span>%）</div>
     </div>
-    <div class="kk-card" id="tile-forecast" data-embeddable><h3>今年の黒字の見込み</h3><div class="kk-big">約<span data-draw="ov" data-key="年の黒字見込み" data-fmt="man" data-source="outlook" data-field="値" data-where="項目=年の黒字見込み">—</span>円</div><div class="kk-sub">前年 <span data-draw="ov" data-key="前年の黒字" data-fmt="man" data-source="outlook" data-field="値" data-where="項目=前年の黒字">—</span>円 ／ 投資を支出とみなすと 約<span data-draw="ov" data-key="年の黒字見込み_投資込み" data-fmt="man" data-source="outlook" data-field="値" data-where="項目=年の黒字見込み_投資込み">—</span>円（前年 <span data-draw="ov" data-key="前年の黒字_投資込み" data-fmt="man" data-source="outlook" data-field="値" data-where="項目=前年の黒字_投資込み">—</span>円）</div></div>
+    <div class="kk-card" id="tile-forecast" data-embeddable><h3>今年の黒字の見込み</h3><div class="kk-big">約<span data-draw="ov" data-key="年の黒字見込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=年の黒字見込み">—</span>円</div><div class="kk-sub">前年 <span data-draw="ov" data-key="前年の黒字" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=前年の黒字">—</span>円 ／ 投資を支出とみなすと 約<span data-draw="ov" data-key="年の黒字見込み_投資込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=年の黒字見込み_投資込み">—</span>円（前年 <span data-draw="ov" data-key="前年の黒字_投資込み" data-fmt="man" data-source="outlook_all" data-field="値" data-where="項目=前年の黒字_投資込み">—</span>円）</div></div>
   </div>
 
   <p class="kk-note" data-draw="txt" data-key="note-outlook" data-source="texts" data-field="本文" data-where="キー=note-outlook">—</p>
@@ -128,9 +128,9 @@
     <h3 class="kk-h">黒字の行き先（収入に対する割合）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-dest" data-source="texts" data-field="本文" data-where="キー=note-dest">—</p>
     <div class="kk-legend"><span style="--sw: var(--kk-invest)">投資の積立</span><span style="--sw: var(--kk-defense)">生活防衛資金</span><span style="--sw: var(--kk-edu)">教育資金</span><span style="--sw: var(--kk-purpose)">目的別の積立</span><span style="--sw: var(--kk-cash)">自由に使える現金</span></div>
-    <div class="kk-chart" data-draw="cash" data-source="kakeibo"></div>
+    <div class="kk-chart" data-draw="cash" data-source="kakeibo_all"></div>
     <div class="kk-tablewrap">
-      <table data-source="kakeibo" data-row-key="年">
+      <table data-source="kakeibo_all" data-row-key="年">
         <thead><tr><th data-field="年">年</th><th data-field="収支">黒字</th><th data-field="投資積立">投資の積立</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="教育資金">教育資金</th><th data-field="目的別資金への積立">目的別資金</th><th data-field="自由に使える現金">自由に使える現金</th></tr></thead>
         <tbody data-draw="cashtable"></tbody>
       </table>
@@ -160,11 +160,11 @@
   <section class="kk-card" id="sec-fixvar" data-embeddable>
     <h3 class="kk-h">固定費と変動費</h3>
     <p class="kk-note" data-draw="txt" data-key="note-fixvar" data-source="texts" data-field="本文" data-where="キー=note-fixvar">—</p>
-    <p class="kk-note">直近12か月（<span data-draw="ov" data-key="直近12か月の期間" data-fmt="text" data-source="outlook" data-field="値" data-where="項目=直近12か月の期間">—</span>）の平均</p>
+    <p class="kk-note">直近12か月（<span data-draw="ov" data-key="直近12か月の期間" data-fmt="text" data-source="outlook_all" data-field="値" data-where="項目=直近12か月の期間">—</span>）の平均</p>
     <div class="kk-tiles" style="margin-bottom: var(--cds-gap-md)">
-      <div class="kk-card"><h3>固定費（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="固定費のひと月" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=固定費のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="固定費のひと月" data-b="固定費のひと月_前" data-source="outlook">—</span></div></div>
-      <div class="kk-card"><h3>変動費（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="変動費のひと月" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=変動費のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="変動費のひと月" data-b="変動費のひと月_前" data-source="outlook">—</span></div></div>
-      <div class="kk-card"><h3>特別な支出（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="特別な支出のひと月" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=特別な支出のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="特別な支出のひと月" data-b="特別な支出のひと月_前" data-source="outlook">—</span></div></div>
+      <div class="kk-card"><h3>固定費（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="固定費のひと月" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=固定費のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="固定費のひと月" data-b="固定費のひと月_前" data-source="outlook_all">—</span></div></div>
+      <div class="kk-card"><h3>変動費（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="変動費のひと月" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=変動費のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="変動費のひと月" data-b="変動費のひと月_前" data-source="outlook_all">—</span></div></div>
+      <div class="kk-card"><h3>特別な支出（ひと月あたり）</h3><div class="kk-big"><span data-draw="ov" data-key="特別な支出のひと月" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=特別な支出のひと月">—</span>円</div><div class="kk-sub">その前の12か月より <span data-draw="ovdiff" data-a="特別な支出のひと月" data-b="特別な支出のひと月_前" data-source="outlook_all">—</span></div></div>
     </div>
     <h3 class="kk-note">年ごとの合計</h3>
     <div class="kk-legend" data-draw="fixvarlegend" data-source="fixvar"></div>
@@ -180,11 +180,11 @@
 
   <section class="kk-card" id="sec-change" data-embeddable>
     <h3 class="kk-h">増えた支出と減った支出（12か月どうしの比較）</h3>
-    <p class="kk-note">直近12か月（<span data-draw="ov" data-key="直近12か月の期間" data-fmt="text" data-source="outlook" data-field="値" data-where="項目=直近12か月の期間">—</span>）の合計から、その前の12か月（<span data-draw="ov" data-key="前の12か月の期間" data-fmt="text" data-source="outlook" data-field="値" data-where="項目=前の12か月の期間">—</span>）の合計を引いた額。途中の今月は含めていません。グラフは差が1万円以上の項目だけです。</p>
+    <p class="kk-note">直近12か月（<span data-draw="ov" data-key="直近12か月の期間" data-fmt="text" data-source="outlook_all" data-field="値" data-where="項目=直近12か月の期間">—</span>）の合計から、その前の12か月（<span data-draw="ov" data-key="前の12か月の期間" data-fmt="text" data-source="outlook_all" data-field="値" data-where="項目=前の12か月の期間">—</span>）の合計を引いた額。途中の今月は含めていません。グラフは差が1万円以上の項目だけです。</p>
     <p class="kk-note" data-draw="txt" data-key="note-change" data-source="texts" data-field="本文" data-where="キー=note-change">—</p>
-    <div class="kk-chart" data-draw="change" data-source="change"></div>
+    <div class="kk-chart" data-draw="change" data-source="change_all"></div>
     <div class="kk-tablewrap">
-      <table data-source="change" data-row-key="項目">
+      <table data-source="change_all" data-row-key="項目">
         <thead><tr><th data-field="項目">項目</th><th data-field="増減">増減</th><th data-field="直近12か月">直近12か月</th><th data-field="前の12か月">その前の12か月</th><th data-field="区分">区分</th></tr></thead>
         <tbody data-draw="changetable"></tbody>
       </table>
@@ -209,9 +209,9 @@
     <h3 class="kk-h">資産と負債の推移（月末）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-assets" data-source="texts" data-field="本文" data-where="キー=note-assets">—</p>
     <div class="kk-legend"><span style="--sw: var(--kk-invest)" data-draw="txt" data-key="label-inv" data-source="texts" data-field="本文" data-where="キー=label-inv">—</span><span style="--sw: color-mix(in srgb, var(--kk-invest) 50%, transparent)">iDeCo</span><span style="--sw: var(--kk-defense)">生活防衛資金</span><span style="--sw: var(--kk-cash)" data-draw="txt" data-key="label-living" data-source="texts" data-field="本文" data-where="キー=label-living">—</span><span style="--sw: var(--kk-purpose)" data-draw="txt" data-key="label-purpose" data-source="texts" data-field="本文" data-where="キー=label-purpose">—</span><span style="--sw: var(--kk-other)">その他</span><span style="--sw: color-mix(in srgb, var(--kk-debt) 60%, transparent)" data-draw="txt" data-key="label-debt" data-source="texts" data-field="本文" data-where="キー=label-debt">—</span></div>
-    <div class="kk-chart" data-draw="assets" data-source="assets"></div>
+    <div class="kk-chart" data-draw="assets" data-source="assets_all"></div>
     <div class="kk-tiles" id="payoff" style="grid-template-columns: minmax(0, 420px); margin: var(--cds-gap-md) 0 var(--cds-gap-sm)">
-      <div class="kk-card"><h3 data-draw="txt" data-key="label-payoff" data-source="texts" data-field="本文" data-where="キー=label-payoff">—</h3><div class="kk-big"><span data-draw="ov" data-key="完済の見込み" data-fmt="ym" data-source="outlook" data-field="値" data-where="項目=完済の見込み">—</span>ごろ</div><div class="kk-sub">残り <span data-draw="ov" data-key="借入残高" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=借入残高">—</span>円（月<span data-draw="ov" data-key="毎月の返済額" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=毎月の返済額">—</span>円であと<span data-draw="ov" data-key="残りの返済回数" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=残りの返済回数">—</span>回）</div></div>
+      <div class="kk-card"><h3 data-draw="txt" data-key="label-payoff" data-source="texts" data-field="本文" data-where="キー=label-payoff">—</h3><div class="kk-big"><span data-draw="ov" data-key="完済の見込み" data-fmt="ym" data-source="outlook_all" data-field="値" data-where="項目=完済の見込み">—</span>ごろ</div><div class="kk-sub">残り <span data-draw="ov" data-key="借入残高" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=借入残高">—</span>円（月<span data-draw="ov" data-key="毎月の返済額" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=毎月の返済額">—</span>円であと<span data-draw="ov" data-key="残りの返済回数" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=残りの返済回数">—</span>回）</div></div>
     </div>
     <p class="kk-note" data-draw="txt" data-key="note-payoff" data-source="texts" data-field="本文" data-where="キー=note-payoff">—</p>
   </section>
@@ -221,37 +221,37 @@
     <p class="kk-note" data-draw="txt" data-key="note-cashstack" data-source="texts" data-field="本文" data-where="キー=note-cashstack">—</p>
     <div class="kk-legend" style="align-items:center"><label><input type="checkbox" id="cb-def" checked> 生活防衛資金を表示</label></div>
     <div class="kk-legend"><span style="--sw: var(--kk-cash)">生活資金</span><span style="--sw: var(--kk-purpose)" data-draw="txt" data-key="label-purpose" data-source="texts" data-field="本文" data-where="キー=label-purpose">—</span><span style="--sw: var(--kk-other)">電子マネーなど</span><span style="--sw: var(--kk-defense)">生活防衛資金</span></div>
-    <div class="kk-chart" data-draw="cashstack" data-source="assets"></div>
+    <div class="kk-chart" data-draw="cashstack" data-source="assets_all"></div>
   </section>
 
   <section class="kk-card" id="sec-cashbal" data-embeddable>
     <h3 class="kk-h">現金・預金とカード未払いの推移（月末）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-cashbal" data-source="texts" data-field="本文" data-where="キー=note-cashbal">—</p>
     <div class="kk-legend"><span style="--sw: var(--kk-defense)">現預金</span><span style="--sw: var(--kk-cash)">生活資金</span><span style="--sw: var(--cds-text-secondary)">未払いを払った後に残る額</span><span style="--sw: color-mix(in srgb, var(--kk-debt) 60%, transparent)">カード未払い</span></div>
-    <div class="kk-chart" data-draw="cashbal" data-source="assets"></div>
+    <div class="kk-chart" data-draw="cashbal" data-source="assets_all"></div>
   </section>
 
   <section class="kk-card" id="sec-invest" data-embeddable>
     <h3 class="kk-h">投資の成績（積み立てた分と値上がり）</h3>
     <p class="kk-note" data-draw="txt" data-key="note-invest" data-source="texts" data-field="本文" data-where="キー=note-invest">—</p>
     <div class="kk-tiles">
-      <div class="kk-card"><h3>今の評価額（<span data-draw="ov" data-key="投資の基準日" data-fmt="md" data-source="outlook" data-field="値" data-where="項目=投資の基準日">—</span>）</h3><div class="kk-big"><span data-draw="ov" data-key="投資の評価額" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=投資の評価額">—</span>円</div><div class="kk-sub">投資とiDeCoの合計</div></div>
-      <div class="kk-card"><h3>積み立てた分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の元本" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=投資の元本">—</span>円</div><div class="kk-sub">これまでに買った額</div></div>
-      <div class="kk-card"><h3>値上がりした分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の値上がり" data-fmt="yen" data-source="outlook" data-field="値" data-where="項目=投資の値上がり">—</span>円</div><div class="kk-sub">積み立てた分の <span data-draw="ov" data-key="投資の値上がり率" data-fmt="pct" data-source="outlook" data-field="値" data-where="項目=投資の値上がり率">—</span></div></div>
-      <div class="kk-card"><h3>直近3年の年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の年率" data-fmt="pct" data-source="outlook" data-field="値" data-where="項目=投資の年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の始まり" data-fmt="month" data-source="outlook" data-field="値" data-where="項目=投資の始まり">—</span>から。積み立てた時期を考えた値</div></div>
-      <div class="kk-card"><h3>始めてからの年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の始めてからの年率" data-fmt="pct" data-source="outlook" data-field="値" data-where="項目=投資の始めてからの年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の最初の買付" data-fmt="month" data-source="outlook" data-field="値" data-where="項目=投資の最初の買付">—</span>の最初の購入から</div></div>
+      <div class="kk-card"><h3>今の評価額（<span data-draw="ov" data-key="投資の基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=投資の基準日">—</span>）</h3><div class="kk-big"><span data-draw="ov" data-key="投資の評価額" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の評価額">—</span>円</div><div class="kk-sub">投資とiDeCoの合計</div></div>
+      <div class="kk-card"><h3>積み立てた分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の元本" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の元本">—</span>円</div><div class="kk-sub">これまでに買った額</div></div>
+      <div class="kk-card"><h3>値上がりした分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の値上がり" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の値上がり">—</span>円</div><div class="kk-sub">積み立てた分の <span data-draw="ov" data-key="投資の値上がり率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の値上がり率">—</span></div></div>
+      <div class="kk-card"><h3>直近3年の年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の年率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の始まり" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=投資の始まり">—</span>から。積み立てた時期を考えた値</div></div>
+      <div class="kk-card"><h3>始めてからの年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の始めてからの年率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の始めてからの年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の最初の買付" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=投資の最初の買付">—</span>の最初の購入から</div></div>
     </div>
     <div class="kk-legend" style="margin-top: var(--cds-gap-md)"><span style="--sw: var(--kk-invest-base)">積み立てた分</span><span style="--sw: var(--kk-invest)">値上がりした分</span></div>
-    <div class="kk-chart" data-draw="invest" data-source="invest"></div>
+    <div class="kk-chart" data-draw="invest" data-source="invest_all"></div>
     <div class="kk-tablewrap">
-      <table data-source="investyear" data-row-key="年">
+      <table data-source="investyear_all" data-row-key="年">
         <thead><tr><th data-field="年">年</th><th data-field="年初の評価額">年初の評価額</th><th data-field="積み立てた額">積み立てた額</th><th data-field="値上がり">値上がり</th><th data-field="年末の評価額">年末の評価額</th><th data-field="利回り">その年の利回り</th></tr></thead>
         <tbody data-draw="investyeartable"></tbody>
       </table>
     </div>
     <h3 class="kk-h" style="margin-top: var(--cds-gap-xl)">何に投資しているか</h3>
     <div class="kk-tablewrap">
-      <table class="kk-wrap1" data-source="funds" data-row-key="銘柄">
+      <table class="kk-wrap1" data-source="funds_all" data-row-key="銘柄">
         <thead><tr><th data-field="銘柄">銘柄</th><th data-field="評価額">評価額</th><th>割合</th><th data-field="取得額">取得額</th><th data-field="損益">損益</th></tr></thead>
         <tbody data-draw="fundstable"></tbody>
       </table>
@@ -261,7 +261,7 @@
   <section class="kk-card" id="sec-balances" data-embeddable>
     <h3 class="kk-h">残高の一覧</h3>
     <div class="kk-tablewrap">
-      <table data-source="assets" data-row-key="日付">
+      <table data-source="assets_all" data-row-key="日付">
         <thead><tr><th data-field="日付">時点</th><th data-field="現預金">現預金</th><th data-field="生活資金">生活資金</th><th data-field="目的別資金">目的別資金</th><th data-field="電子マネーなど">電子マネーなど</th><th data-field="使えるお金">カード未払いを引いた残り</th><th data-field="生活防衛資金">生活防衛資金</th><th data-field="投資">投資</th><th data-field="iDeCo">iDeCo</th><th data-field="負債">負債</th><th data-field="純資産_投資除く">純資産（投資を除く）</th><th data-field="純資産">純資産</th></tr></thead>
         <tbody data-draw="assettable"></tbody>
       </table>
@@ -271,23 +271,23 @@
 
   <section class="kk-part" id="part-salary" aria-labelledby="head-salary">
   <h2 class="kk-part-h" id="head-salary">給与</h2>
-  <p class="kk-lede" id="lede">額面年収は2021年の<b data-draw="g21" data-source="salary" data-field="額面年収" data-where="年=2021">—</b>円から2026年は<b data-draw="g26" data-source="salary" data-field="額面年収" data-where="年=2026">—</b>円へ<b data-draw="ggrow" data-source="growth" data-field="額面の伸び" data-row="0">—</b>増えました。手取りの伸びは<b data-draw="ngrow" data-source="growth" data-field="手取りの伸び" data-row="0">—</b>にとどまり、税と社会保険の負担が増えた分だけ差が開いています。</p>
+  <p class="kk-lede" id="lede">額面年収は2021年の<b data-draw="g21" data-source="salary_all" data-field="額面年収" data-where="年=2021">—</b>円から2026年は<b data-draw="g26" data-source="salary_all" data-field="額面年収" data-where="年=2026">—</b>円へ<b data-draw="ggrow" data-source="growth" data-field="額面の伸び" data-row="0">—</b>増えました。手取りの伸びは<b data-draw="ngrow" data-source="growth" data-field="手取りの伸び" data-row="0">—</b>にとどまり、税と社会保険の負担が増えた分だけ差が開いています。</p>
 
   <div class="kk-tiles" id="tiles">
     <div class="kk-card" id="tile-gross" data-embeddable>
       <h3>額面年収（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-gross" data-source="salary" data-field="額面年収" data-where="年=2026">—</span>円</div>
+      <div class="kk-big"><span data-draw="t-gross" data-source="salary_all" data-field="額面年収" data-where="年=2026">—</span>円</div>
       <div class="kk-sub">前年から <span data-draw="t-gross-d" data-source="yoy" data-field="額面" data-row="0">—</span></div>
     </div>
     <div class="kk-card" id="tile-net" data-embeddable>
       <h3>手取り（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-net" data-source="salary" data-field="手取り" data-where="年=2026">—</span>円</div>
+      <div class="kk-big"><span data-draw="t-net" data-source="salary_all" data-field="手取り" data-where="年=2026">—</span>円</div>
       <div class="kk-sub">前年から <span data-draw="t-net-d" data-source="yoy" data-field="手取り" data-row="0">—</span></div>
     </div>
     <div class="kk-card" id="tile-rate" data-embeddable>
       <h3>手取り率（2026年）</h3>
-      <div class="kk-big"><span data-draw="t-rate" data-source="salary" data-field="手取り率" data-where="年=2026">—</span>%</div>
-      <div class="kk-sub">2021年は <span data-draw="t-rate21" data-source="salary" data-field="手取り率" data-where="年=2021">—</span>%</div>
+      <div class="kk-big"><span data-draw="t-rate" data-source="salary_all" data-field="手取り率" data-where="年=2026">—</span>%</div>
+      <div class="kk-sub">2021年は <span data-draw="t-rate21" data-source="salary_all" data-field="手取り率" data-where="年=2021">—</span>%</div>
     </div>
   </div>
 
@@ -295,7 +295,7 @@
     <h3 class="kk-h">額面のうち、手取りになるのは4分の3</h3>
     <p class="kk-note">額面年収を、手取り・社会保険料・所得税・住民税に分けたもの。所得税は源泉徴収票の年調後の額（確定申告の還付前）。2024年は定額減税で所得税と住民税が下がっています。</p>
     <div class="kk-legend"><span style="--sw: var(--kk-cash)">手取り</span><span style="--sw: var(--kk-out)">社会保険料</span><span style="--sw: var(--kk-edu)">所得税</span><span style="--sw: var(--kk-purpose)">住民税</span></div>
-    <div class="kk-chart" data-draw="breakdown" data-source="salary"></div>
+    <div class="kk-chart" data-draw="breakdown" data-source="salary_all"></div>
   </section>
 
   <section class="kk-card" id="sec-monthly" data-embeddable>
@@ -315,11 +315,11 @@
       <label>増やす額 <input id="sim-plus" type="number" step="5000" min="0" value="10000" style="width:6em"> 円</label>
       <label>期間 <select id="sim-years"><option value="10">10年</option><option value="20" selected>20年</option><option value="30">30年</option></select></label>
     </div>
-    <div class="kk-legend" id="sim-legend" data-draw="simlegend" data-source="assets"></div>
-    <div class="kk-chart" data-draw="sim" data-source="assets"></div>
+    <div class="kk-legend" id="sim-legend" data-draw="simlegend" data-source="assets_all"></div>
+    <div class="kk-chart" data-draw="sim" data-source="assets_all"></div>
     <div class="kk-tablewrap">
       <table>
-        <thead id="sim-head" data-draw="simhead" data-source="assets"></thead>
+        <thead id="sim-head" data-draw="simhead" data-source="assets_all"></thead>
         <tbody data-draw="simtable"></tbody>
       </table>
     </div>
@@ -348,11 +348,11 @@
   <section class="kk-card" id="sec-shock" data-embeddable>
     <h3 class="kk-h">株が下がったときの影響</h3>
     <p class="kk-note" data-draw="txt" data-key="note-shock" data-source="texts" data-field="本文" data-where="キー=note-shock">—</p>
-    <div class="kk-chart" style="min-height: 220px" data-draw="shock" data-source="outlook"></div>
+    <div class="kk-chart" style="min-height: 220px" data-draw="shock" data-source="outlook_all"></div>
     <div class="kk-tablewrap">
-      <table data-source="outlook">
+      <table data-source="outlook_all">
         <thead><tr><th>下落</th><th>減る額</th><th>下がった後の評価額</th><th>積み立てた分との差</th><th>家計の純資産</th><th>減った額は積立の何年分か</th></tr></thead>
-        <tbody data-draw="shocktable" data-source="outlook assets texts"></tbody>
+        <tbody data-draw="shocktable" data-source="outlook_all assets_all texts"></tbody>
       </table>
     </div>
   </section>
@@ -362,14 +362,14 @@
     <p class="kk-note" data-draw="txt" data-key="note-reserve" data-source="texts" data-field="本文" data-where="キー=note-reserve">—</p>
     <h4 class="kk-h4">年末に残高を合わせる資金</h4>
     <div class="kk-tablewrap">
-      <table data-source="reservesum" data-row-key="資金">
+      <table data-source="reservesum_all" data-row-key="資金">
         <thead><tr><th data-field="資金">積立資金</th><th data-field="残高">今の残高</th><th data-field="残高の目標">目標の残高</th><th data-field="合わせる額">合わせる額</th><th data-field="今年の積立">今年の積立</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち戻した額</th></tr></thead>
         <tbody data-draw="reservekeeptable"></tbody>
       </table>
     </div>
     <h4 class="kk-h4">1年の支出と積立を比べる資金</h4>
     <div class="kk-tablewrap">
-      <table data-source="reservesum" data-row-key="資金">
+      <table data-source="reservesum_all" data-row-key="資金">
         <thead><tr><th data-field="資金">積立資金</th><th data-field="1年の目安">1年の目安</th><th data-field="今年の積立">今年の積立</th><th>積立 − 目安</th><th data-field="今年の支出">今年の支出</th><th data-field="今年の戻し">うち戻した額</th><th data-field="残高">今の残高</th><th data-field="対象の支出">対象の支出</th></tr></thead>
         <tbody data-draw="reservesumtable"></tbody>
       </table>
@@ -421,6 +421,116 @@ document.querySelectorAll('#dash-root .kk').forEach((el) => {
   el.style.setProperty('--dash-c4', dash.colors[4]);
   el.style.setProperty('--dash-c5', dash.colors[5]);
 });
+</script>
+
+<script>
+// ほかの列の足し引きや割合で出せる値は、データに置かずここで計算する（<名前>_all は元の列に計算した列を足したもの）
+(() => {
+  dash.calc('assets_all', {
+    title: '資産と負債の推移（合計つき）',
+    description: '月末残高に、現預金・負債・使えるお金・純資産を足したもの',
+    inputs: ['assets'],
+    fn: (assets) => assets.map((r) => {
+      const n = (k) => +(r[k] || 0);
+      const 現預金 = n('生活資金') + n('目的別資金') + n('電子マネーなど') + n('生活防衛資金');
+      const 負債 = n('カード未払') + n('借入残高');
+      const 純資産_投資除く = 現預金 + n('ポイント') + 負債;
+      // 投資の記録がない月は、純資産も空にする
+      return { ...r, 現預金, 負債, 使えるお金: n('生活資金') + n('カード未払'), 純資産_投資除く, 純資産: r['投資'] === '' || r['投資'] == null ? '' : 純資産_投資除く + n('投資') + n('iDeCo') };
+    }),
+  });
+  dash.calc('kakeibo_all', {
+    title: '家計の年間収支（黒字と割合つき）',
+    description: '黒字＝収入−支出、自由に使える現金＝黒字から投資・生活防衛資金・教育資金・目的別資金への積立を引いた残り。割合は収入に対するもの',
+    inputs: ['kakeibo'],
+    fn: (kakeibo) => kakeibo.map((r) => {
+      const n = (k) => +(r[k] || 0), 収入 = n('収入');
+      const pct = (v) => (収入 ? ((v / 収入) * 100).toFixed(1).replace(/^-0\.0$/, '0.0') : '');
+      const 収支 = 収入 - n('支出');
+      const o = { ...r, 収支, 黒字率: pct(収支), 自由に使える現金: 収支 - n('投資積立') - n('生活防衛資金') - n('教育資金') - n('目的別資金への積立') };
+      ['投資積立', '生活防衛資金', '教育資金', '目的別資金への積立', '自由に使える現金'].forEach((k) => { o[k + 'の割合'] = pct(+o[k]); });
+      return o;
+    }),
+  });
+  dash.calc('views', {
+    title: '家計の収支（見方別）',
+    description: '年間収支を、標準・投資も支出とみなす・積立も支出とみなす（目的別資金からの戻しは差し引く）の3通りで計算したもの',
+    inputs: ['kakeibo'],
+    fn: (kakeibo) => kakeibo.map((r) => {
+      const n = (k) => +(r[k] || 0), 収入 = n('収入');
+      const 標準 = n('支出') + n('目的別資金からの戻し'), 投資込み = 標準 + n('投資積立');
+      const 積立込み = 投資込み + n('生活防衛資金') + n('教育資金') + n('目的別資金への積立') - n('目的別資金からの戻し');
+      const o = { 年: r['年'], 収入 };
+      Object.entries({ 標準, 投資込み, 積立込み }).forEach(([k, v]) => {
+        o['支出_' + k] = v; o['収支_' + k] = 収入 - v; o['黒字率_' + k] = 収入 ? (((収入 - v) / 収入) * 100).toFixed(1) : '';
+      });
+      return o;
+    }),
+  });
+  dash.calc('salary_all', {
+    title: '年収の内訳（手取り率つき）',
+    description: '手取り率＝手取り÷額面年収',
+    inputs: ['salary'],
+    fn: (salary) => salary.map((r) => ({ ...r, 手取り率: +r['額面年収'] ? ((+r['手取り'] / +r['額面年収']) * 100).toFixed(1) : '' })),
+  });
+  dash.calc('outlook_all', {
+    title: '今月・今年の見込み（合計つき）',
+    description: '見込みの値に、項目別の表の合計とひと月あたり・前年の黒字・借入残高・投資の最新の評価額を足したもの',
+    inputs: ['outlook', 'pace', 'change', 'kakeibo', 'assets', 'invest'],
+    fn: (outlook, pace, change, kakeibo, assets, invest) => {
+      const n = (r, k) => +(r?.[k] || 0), add = {};
+      const day = outlook.find((r) => r['項目'] === '基準日')?.['値'] || '';
+      ['いつも同じ日まで', '前年同じ日まで', '月末見込み', 'ひと月の平均'].forEach((k) => { add[k] = d3.sum(pace, (r) => +r[k]); });
+      add['今月の支出'] = d3.sum(pace, (r) => +r['今月']);
+      ['固定費', '変動費', '特別な支出'].forEach((kind) => {
+        const rows = change.filter((r) => r['区分'] === kind);
+        add[kind + 'のひと月'] = Math.round(d3.sum(rows, (r) => +r['直近12か月']) / 12);
+        add[kind + 'のひと月_前'] = Math.round(d3.sum(rows, (r) => +r['前の12か月']) / 12);
+      });
+      const prev = kakeibo.find((r) => r['年'] === String(+day.slice(0, 4) - 1));
+      if (prev) {
+        add['前年の黒字'] = n(prev, '収入') - n(prev, '支出') - n(prev, '目的別資金からの戻し');
+        add['前年の黒字_投資込み'] = add['前年の黒字'] - n(prev, '投資積立');
+      }
+      if (assets.length) add['借入残高'] = -n(assets[assets.length - 1], '借入残高');
+      if (invest.length) {
+        const last = invest[invest.length - 1], p = n(last, '元本'), g = n(last, '値上がり');
+        Object.assign(add, { 投資の始まり: invest[0]['日付'], 投資の基準日: last['日付'], 投資の元本: p, 投資の値上がり: g, 投資の評価額: p + g, 投資の値上がり率: p ? ((g / p) * 100).toFixed(1) : '' });
+      }
+      return [...outlook, ...Object.entries(add).map(([k, v]) => ({ 項目: k, 値: String(v) }))];
+    },
+  });
+  dash.calc('change_all', {
+    title: '増えた支出と減った支出（差つき）',
+    description: '増減＝直近12か月−その前の12か月',
+    inputs: ['change'],
+    fn: (change) => change.map((r) => ({ ...r, 増減: +r['直近12か月'] - +r['前の12か月'] })),
+  });
+  dash.calc('invest_all', {
+    title: '投資の元本と値上がり（評価額つき）',
+    description: '評価額＝元本＋値上がり',
+    inputs: ['invest'],
+    fn: (invest) => invest.map((r) => ({ ...r, 評価額: +r['元本'] + +r['値上がり'] })),
+  });
+  dash.calc('investyear_all', {
+    title: '投資の年ごとの成績（年末の評価額つき）',
+    description: '年末の評価額＝年初の評価額＋積み立てた額＋値上がり',
+    inputs: ['investyear'],
+    fn: (investyear) => investyear.map((r) => ({ ...r, 年末の評価額: +r['年初の評価額'] + +r['積み立てた額'] + +r['値上がり'] })),
+  });
+  dash.calc('funds_all', {
+    title: '投資の銘柄（損益つき）',
+    description: '損益＝評価額−取得額',
+    inputs: ['funds'],
+    fn: (funds) => funds.map((r) => ({ ...r, 損益: +r['評価額'] - +r['取得額'] })),
+  });
+  dash.calc('reservesum_all', {
+    title: '年に数回の支出と積立資金（合わせる額つき）',
+    description: '合わせる額＝残高の目標−残高',
+    inputs: ['reservesum'],
+    fn: (reservesum) => reservesum.map((r) => ({ ...r, 合わせる額: r['残高の目標'] === '' || r['残高の目標'] == null ? '' : +r['残高の目標'] - +r['残高'] })),
+  });
+})();
 </script>
 
 <script>
@@ -483,12 +593,12 @@ dash.calc('growth_cat', {
   };
   const yen = (v) => kkYen(kkNum(v));
   const pct = (v) => String(v);
-  dash.draw('g21', cell('salary', '2021', '額面年収', yen));
-  dash.draw('g26', cell('salary', '2026', '額面年収', yen));
-  dash.draw('t-gross', cell('salary', '2026', '額面年収', yen));
-  dash.draw('t-net', cell('salary', '2026', '手取り', yen));
-  dash.draw('t-rate', cell('salary', '2026', '手取り率', pct));
-  dash.draw('t-rate21', cell('salary', '2021', '手取り率', pct));
+  dash.draw('g21', cell('salary_all', '2021', '額面年収', yen));
+  dash.draw('g26', cell('salary_all', '2026', '額面年収', yen));
+  dash.draw('t-gross', cell('salary_all', '2026', '額面年収', yen));
+  dash.draw('t-net', cell('salary_all', '2026', '手取り', yen));
+  dash.draw('t-rate', cell('salary_all', '2026', '手取り率', pct));
+  dash.draw('t-rate21', cell('salary_all', '2021', '手取り率', pct));
   dash.draw('t-sur', cell('views', '2026', '収支_標準', yen));
   dash.draw('t-sur-r', cell('views', '2026', '黒字率_標準', pct));
   dash.draw('t-sur-r25', cell('views', '2025', '黒字率_標準', pct));
@@ -545,7 +655,7 @@ dash.calc('growth_cat', {
 
   // 額面の内訳（積み上げ棒）
   dash.draw('breakdown', (el) => {
-    const d = dash.data('salary');
+    const d = dash.data('salary_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -650,7 +760,7 @@ dash.calc('growth_cat', {
   // 黒字の行き先（収入に対する割合の積み上げ棒）
   const CK = [['投資積立', '投資の積立'], ['生活防衛資金', '生活防衛資金'], ['教育資金', '教育資金'], ['目的別資金への積立', '目的別の積立'], ['自由に使える現金', '自由に使える現金']];
   dash.draw('cash', (el) => {
-    const d = dash.data('kakeibo');
+    const d = dash.data('kakeibo_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -696,7 +806,7 @@ dash.calc('growth_cat', {
     }));
   });
   dash.draw('cashtable', (tb) => {
-    const d = dash.data('kakeibo');
+    const d = dash.data('kakeibo_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');
@@ -715,7 +825,7 @@ dash.calc('growth_cat', {
       借入: n('借入残高'), カード: n('カード未払'), 負債: n('負債'), 純資産: n('純資産'), 現預金: n('現預金'), 使える: n('使えるお金'), hasInv: r['投資'] !== '' && r['投資'] != null };
   });
   dash.draw('assets', (el) => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -754,7 +864,7 @@ dash.calc('growth_cat', {
   window.kkShowDef = window.kkShowDef ?? true;
   document.querySelectorAll('#cb-def').forEach((cb) => { cb.checked = window.kkShowDef; cb.addEventListener('change', () => { window.kkShowDef = cb.checked; dash.draw('cashstack'); }); });
   dash.draw('cashstack', (el) => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -786,7 +896,7 @@ dash.calc('growth_cat', {
 
   // 現金・預金の推移（折れ線）
   dash.draw('cashbal', (el) => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -824,7 +934,7 @@ dash.calc('growth_cat', {
 
   // 年末ごとの表（12月末と最新）
   dash.draw('assettable', (tb) => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const all = d.data, lastDay = all[all.length - 1]['日付'];
     const pick = all.filter((r) => r['日付'].slice(5, 7) === '12' && r['日付'] !== lastDay || r['日付'] === lastDay);
@@ -845,7 +955,7 @@ dash.calc('growth_cat', {
     return { m: v('sim-monthly', 50000), plus: v('sim-plus', 10000), years: v('sim-years', 20) };
   };
   const simStart = () => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     if (d.status !== 'ok') return null;
     const rows = d.data.filter((r) => r['投資'] !== '' && r['投資'] != null);
     const last = rows[rows.length - 1];
@@ -861,7 +971,7 @@ dash.calc('growth_cat', {
   const simRedraw = () => { dash.draw('sim'); dash.draw('simlegend'); dash.draw('simtable'); };
   ['sim-monthly', 'sim-plus', 'sim-years'].forEach((id) => document.querySelectorAll('#' + id).forEach((e) => e.addEventListener('input', simRedraw)));
   dash.draw('sim', (el) => {
-    const d = dash.data('assets');
+    const d = dash.data('assets_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -1027,7 +1137,7 @@ dash.calc('growth_cat', {
 
   // 支出の内訳（表）
   // いちばん上の「今月」のまとめ（outlook は 項目,値 の縦長）
-  const ovGet = (k) => { const d = dash.data('outlook'); if (d.status !== 'ok') return null; const r = d.data.find((x) => x['項目'] === k); return r && r['値'] !== '' ? r['値'] : null; };
+  const ovGet = (k) => { const d = dash.data('outlook_all'); if (d.status !== 'ok') return null; const r = d.data.find((x) => x['項目'] === k); return r && r['値'] !== '' ? r['値'] : null; };
   const OVF = {
     yen: (v) => kkYen(kkNum(v)),
     man: (v) => { const n = Math.round(kkNum(v) / 10000); return (n < 0 ? '−' : '') + kkYen(Math.abs(n)) + '万'; },
@@ -1038,7 +1148,7 @@ dash.calc('growth_cat', {
     text: String,
   };
   dash.draw('ov', (el) => {
-    el.classList.toggle('dash-skeleton', dash.data('outlook').status === 'loading');
+    el.classList.toggle('dash-skeleton', dash.data('outlook_all').status === 'loading');
     const v = ovGet(el.dataset.key);
     el.textContent = v == null ? (el.dataset.fmt === 'text' ? 'なし' : '—') : OVF[el.dataset.fmt](v);
   });
@@ -1170,9 +1280,9 @@ dash.calc('growth_cat', {
     ]));
   });
   // 12か月どうしの増減（左右に伸びる横棒。増えたものが上）
-  const changeRows = () => { const d = dash.data('change'); return d.status !== 'ok' ? [] : d.data.map((r) => ({ kind: r['区分'], k: r['項目'], a: kkNum(r['前の12か月']), b: kkNum(r['直近12か月']), v: kkNum(r['増減']) })); };
+  const changeRows = () => { const d = dash.data('change_all'); return d.status !== 'ok' ? [] : d.data.map((r) => ({ kind: r['区分'], k: r['項目'], a: kkNum(r['前の12か月']), b: kkNum(r['直近12か月']), v: kkNum(r['増減']) })); };
   dash.draw('change', (el) => {
-    const d = dash.data('change');
+    const d = dash.data('change_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -1206,10 +1316,10 @@ dash.calc('growth_cat', {
   });
 
   // 投資の成績（積み立てた分と値上がりの積み上げ面）
-  const investRows = () => { const d = dash.data('invest'); return d.status !== 'ok' ? [] : d.data.map((r) => ({ day: r['日付'], dt: d3.utcParse('%Y-%m-%d')(r['日付']), p: kkNum(r['元本']), g: kkNum(r['値上がり']), v: kkNum(r['評価額']) })); };
+  const investRows = () => { const d = dash.data('invest_all'); return d.status !== 'ok' ? [] : d.data.map((r) => ({ day: r['日付'], dt: d3.utcParse('%Y-%m-%d')(r['日付']), p: kkNum(r['元本']), g: kkNum(r['値上がり']), v: kkNum(r['評価額']) })); };
   const manAxis = (v) => (v < 0 ? '−' : '') + (Math.abs(v) >= 1e8 ? Math.abs(v) / 1e8 + '億' : Math.abs(v) / 10000 + '万');
   dash.draw('invest', (el) => {
-    const d = dash.data('invest');
+    const d = dash.data('invest_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -1237,12 +1347,12 @@ dash.calc('growth_cat', {
   });
   const gainCls = (v) => (v > 0 ? 'kk-good' : v < 0 ? 'kk-bad' : '');
   dash.draw('investyeartable', (tb) => {
-    const d = dash.data('investyear');
+    const d = dash.data('investyear_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => { const g = kkNum(r['値上がり']); return mkRow([[r['年']], [kkYen(kkNum(r['年初の評価額']))], [kkYen(kkNum(r['積み立てた額']))], [signedYen(g), gainCls(g)], [kkYen(kkNum(r['年末の評価額']))], [kkNum(r['利回り']).toFixed(1) + '%']]); }));
   });
   dash.draw('fundstable', (tb) => {
-    const d = dash.data('funds');
+    const d = dash.data('funds_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rows = d.data.map((r) => ({ c: r['分類'], k: r['銘柄'], v: kkNum(r['評価額']), p: kkNum(r['取得額']), g: kkNum(r['損益']) }));
     const all = d3.sum(rows, (r) => r.v);
@@ -1257,7 +1367,7 @@ dash.calc('growth_cat', {
   };
   const shockName = (r) => (r ? `${r}%下落` : '今');
   dash.draw('shock', (el) => {
-    const d = dash.data('outlook');
+    const d = dash.data('outlook_all');
     el.classList.toggle('dash-skeleton', d.status === 'loading');
     if (d.status !== 'ok') { failed(el, d); return; }
     el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
@@ -1279,7 +1389,7 @@ dash.calc('growth_cat', {
     el.insertBefore(svg.node(), el.firstChild);
   });
   dash.draw('shocktable', (tb) => {
-    const a = dash.data('assets'), rows = shockRows(), yearly = kkNum(kkT('sim-monthly')) * 12;
+    const a = dash.data('assets_all'), rows = shockRows(), yearly = kkNum(kkT('sim-monthly')) * 12;
     if (a.status !== 'ok' || !rows.length) { tb.replaceChildren(); return; }
     const net = kkNum(a.data[a.data.length - 1]['純資産']);
     tb.replaceChildren(...rows.map((r) => {
@@ -1291,14 +1401,14 @@ dash.calc('growth_cat', {
   // 年に数回の支出への備え（reserve は 目的,年,金額 の縦長。目的と資金の名前はデータから）
   const blank = (r, k) => r[k] === '' || r[k] == null, yen = (r, k) => (blank(r, k) ? '—' : kkYen(kkNum(r[k])));
   dash.draw('reservekeeptable', (tb) => {
-    const d = dash.data('reservesum');
+    const d = dash.data('reservesum_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.filter((r) => r['見方'] === '残高').map((r) => {
       return mkRow([[r['資金']], [yen(r, '残高')], [yen(r, '残高の目標')], [blank(r, '合わせる額') ? '—' : signedYen(kkNum(r['合わせる額']))], [yen(r, '今年の積立')], [yen(r, '今年の支出')], [yen(r, '今年の戻し')]]);
     }));
   });
   dash.draw('reservesumtable', (tb) => {
-    const d = dash.data('reservesum');
+    const d = dash.data('reservesum_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.filter((r) => r['見方'] !== '残高').map((r) => {
       const diff = blank(r, '1年の目安') || blank(r, '今年の積立') ? null : kkNum(r['今年の積立']) - kkNum(r['1年の目安']);

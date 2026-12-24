@@ -29,7 +29,7 @@ input[type=number],select{font:inherit;color:var(--color-fg);background:var(--co
 <div id="page"></div>
 </div>
 <script>
-const NAMES = ["salary", "monthly", "kakeibo", "purpose", "expense", "views", "assets", "minimum", "pace", "outlook", "large", "fixvar", "change", "invest", "investyear", "funds", "reserve", "reservesum", "texts"], DATA = {}, calcs = {}, draws = {}, ons = [];
+const NAMES = ["salary", "monthly", "kakeibo", "purpose", "expense", "assets", "minimum", "pace", "outlook", "large", "fixvar", "change", "invest", "investyear", "funds", "reserve", "reservesum", "texts"], DATA = {}, calcs = {}, draws = {}, ons = [];
 let ready = false;
 const run = (fn, ...a) => { try { fn(...a); } catch (e) { console.error(e); } };
 window.dash = { colors: ["var(--dash-c0)", "var(--dash-c1)", "var(--dash-c2)", "var(--dash-c3)", "var(--dash-c4)", "var(--dash-c5)"],
