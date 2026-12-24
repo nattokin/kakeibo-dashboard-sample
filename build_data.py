@@ -43,12 +43,14 @@ COLS = {
     "minimum": ["区分", "項目", "年額"],
     "pace": ["項目", "今月", "いつも同じ日まで", "前年同じ日まで", "月末見込み", "ひと月の平均"],
     "outlook": ["項目", "値"],
+    "loans": ["借入", "残高", "毎月の返済額", "残りの返済回数", "完済の見込み"],
     "large": ["年", "区分", "金額"],
     "fixvar": ["年", "区分", "項目", "金額"],
     "change": ["区分", "項目", "前の12か月", "直近12か月"],
     "invest": ["日付", "元本", "値上がり"],
     "investyear": ["年", "年初の評価額", "積み立てた額", "値上がり", "利回り"],
     "funds": ["分類", "銘柄", "評価額", "取得額"],
+    "fundhist": ["日付", "銘柄", "価格"],
     "reserve": ["目的", "年", "金額"],
     "reservesum": ["資金", "対象の支出", "1年の目安", "今年の支出", "今年の積立", "今年の戻し", "残高"],
     "texts": ["キー", "本文"],
@@ -183,8 +185,18 @@ def yearly(income, spend, moves, rules, years):
     return {"kakeibo": kakeibo, "purpose": purpose, "expense": expense, "large": large}
 
 
+def latest_loan_pays(spend):
+    """ローンごと（返済を受けた口座ごと）のいちばん新しい返済 {口座: 明細}"""
+    last = {}
+    for r in spend:
+        if r["ローン"]:
+            last[r["口座"]] = r
+    return last
+
+
 def minimum(spend, rules, year):
-    sums, loans = defaultdict(int), [r["額"] for r in spend if r["ローン"]]
+    sums, loans = defaultdict(int), [sum(r["額"] for r in latest_loan_pays(spend).values())]
+    loans = [v for v in loans if v]
     for r in spend:
         if r["年"] == year and not r["ローン"]:
             sums[first(r, rules["minimum"]) or REST] += r["額"]
@@ -234,13 +246,29 @@ def outlook(income, spend, moves, rules, today):
     return pace, {"基準日": today, "今月の大きな支出": text or "なし", "年の黒字見込み": inc - exp, "年の黒字見込み_投資込み": round(inc - exp - inv)}
 
 
-def payoff(spend, assets):
-    """ローンの完済の見込み（今の残高 ÷ いちばん新しい返済額）"""
-    pays, left = [r for r in spend if r["ローン"]], -assets[-1]["借入残高"] if assets else 0
-    if not pays or left <= 0:
-        return {}
-    n = math.ceil(left / pays[-1]["額"])
-    return {"毎月の返済額": pays[-1]["額"], "残りの返済回数": n, "完済の見込み": ym_add(pays[-1]["年月"], n)}
+def payoff(spend, raw_balances, rules):
+    """ローンの完済の見込み。ローンごとに 今の残高 ÷ いちばん新しい返済額 を出し、いちばん遅く終わる月をすべての完済とする。
+    残高は source/balances.csv の role が「借入残高」の口座のいちばん新しい日の金額で、返済を受けた口座と同じ名前のものを使う。
+    戻り値は（outlook に足す値, ローンごとの表）"""
+    rows = [r for r in raw_balances if next((a["role"] for a in rules["accounts"] if re.search(a.get("name", ""), r["金融機関"])
+                                             and re.search(a.get("type", ""), r["種類"])), None) == "借入残高"]
+    if not rows:
+        return {}, []
+    d = max(iso(r["日付"]) for r in rows)
+    left = defaultdict(int)
+    for r in rows:
+        if iso(r["日付"]) == d:
+            left[r["金融機関"]] += -num(r["金額"])
+    plans = []
+    for name, p in latest_loan_pays(spend).items():
+        if left.get(name, 0) > 0:
+            n = math.ceil(left[name] / p["額"])
+            plans.append((ym_add(p["年月"], n), n, p["額"], name, left[name]))
+    if not plans:
+        return {}, []
+    end, n = max(plans)[:2]
+    loans = [{"借入": x[3], "残高": x[4], "毎月の返済額": x[2], "残りの返済回数": x[1], "完済の見込み": x[0]} for x in sorted(plans, key=lambda x: -x[4])]
+    return {"毎月の返済額": sum(x[2] for x in plans), "残りの返済回数": n, "完済の見込み": end}, loans
 
 
 def fixed_costs(spend, rules, years, today):
@@ -367,6 +395,17 @@ def load_trades(path):
     return rows
 
 
+def fund_prices(trades, prices):
+    """銘柄ごとの月末の価格（値動きの折れ線に使う）。source/prices.csv があればその月のいちばん新しい値、
+    なければ trades.csv の単価（買付の日の基準価額）のその月のいちばん新しい値"""
+    src = [(iso(r["日付"]), r["銘柄"], r["価格"]) for r in prices] or [(t["日付"], t["銘柄"], t.get("単価", "")) for t in trades]
+    last = {}
+    for d, name, v in sorted(src):
+        if v not in ("", None):
+            last[d[:7], name] = (d, v)
+    return [{"日付": d, "銘柄": name, "価格": v} for (_, name), (d, v) in sorted(last.items(), key=lambda x: (x[1][0], x[0][1]))]
+
+
 def performance(rows, trades):
     """投資の元本（取得額）と値上がり、年ごとの成績、年率"""
     value = defaultdict(int)
@@ -391,6 +430,7 @@ def performance(rows, trades):
         prev = e
     info = {"投資の最初の買付": min(t["日付"] for t in trades), "投資の始めてからの年率": annual_rate(flows, end, value[end])}
     if start < end:
+        info["投資の年率の始まり"] = start
         info["投資の年率"] = annual_rate([(start, value[start])] + [(d, a) for d, a in flows if d > start], end, value[end])
     return months, years, info
 
@@ -431,13 +471,15 @@ def build(source, rules):
 
     invest = [{**r, "日付": iso(r["日付"])} for r in read_optional(source / "invest.csv", ["日付", "口座", "評価額"])]
     trades = load_trades(source / "trades.csv")
-    assets, fund_balance = balances(read_optional(source / "balances.csv", ["日付", "金融機関", "種類", "金額"]), invest, rules)
+    raw_balances = read_optional(source / "balances.csv", ["日付", "金融機関", "種類", "金額"])
+    assets, fund_balance = balances(raw_balances, invest, rules)
     salary = read_optional(source / "salary.csv", ["年月", "種別", "総支給額", "差引支給額", "社会保険料", "所得税", "住民税"])
 
     out = yearly(income, spend, moves, rules, years)
     out["minimum"] = minimum(spend, rules, this)
     out["pace"], look = outlook(income, spend, moves, rules, today)
-    look.update(payoff(spend, assets))
+    more, out["loans"] = payoff(spend, raw_balances, rules)
+    look.update(more)
     out["fixvar"], out["change"], more = fixed_costs(spend, rules, years, today)
     look.update(more)
     out["reserve"], out["reservesum"] = reserves(spend, moves, rules, this, fund_balance)
@@ -445,6 +487,7 @@ def build(source, rules):
     out["invest"], out["investyear"], more = performance(invest, trades)
     look.update(more)
     out["funds"] = fund_costs(read_optional(source / "holdings.csv", ["口座", "分類", "銘柄", "評価額"]), trades)
+    out["fundhist"] = fund_prices(trades, read_optional(source / "prices.csv", ["日付", "銘柄", "価格"]))
     out["salary"], out["monthly"] = salaries(salary)
     out["outlook"] = [{"項目": k, "値": v} for k, v in look.items()]
     words = {"今年": str(this), "最初の年": str(years[0]), "基準日": f"{int(today[5:7])}/{int(today[8:])}"}  # 文章の中の {今年} などを置き換える

@@ -233,6 +233,12 @@
     <div class="kk-tiles" id="payoff" style="grid-template-columns: minmax(0, 420px); margin: var(--cds-gap-md) 0 var(--cds-gap-sm)">
       <div class="kk-card"><h3 data-draw="txt" data-key="label-payoff" data-source="texts" data-field="本文" data-where="キー=label-payoff">—</h3><div class="kk-big"><span data-draw="ov" data-key="完済の見込み" data-fmt="ym" data-source="outlook_all" data-field="値" data-where="項目=完済の見込み">—</span>ごろ</div><div class="kk-sub">残り <span data-draw="ov" data-key="借入残高" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=借入残高">—</span>円（月<span data-draw="ov" data-key="毎月の返済額" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=毎月の返済額">—</span>円であと<span data-draw="ov" data-key="残りの返済回数" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=残りの返済回数">—</span>回）</div></div>
     </div>
+    <div class="kk-tablewrap" style="margin-bottom: var(--cds-gap-sm)">
+      <table data-source="loans" data-row-key="借入">
+        <thead><tr><th data-field="借入">借入</th><th data-field="残高">残り</th><th data-field="毎月の返済額">毎月の返済</th><th data-field="残りの返済回数">残りの回数</th><th data-field="完済の見込み">完済の見込み</th></tr></thead>
+        <tbody data-draw="loanstable"></tbody>
+      </table>
+    </div>
     <p class="kk-note" data-draw="txt" data-key="note-payoff" data-source="texts" data-field="本文" data-where="キー=note-payoff">—</p>
   </section>
 
@@ -258,7 +264,7 @@
       <div class="kk-card"><h3>今の評価額（<span data-draw="ov" data-key="投資の基準日" data-fmt="md" data-source="outlook_all" data-field="値" data-where="項目=投資の基準日">—</span>）</h3><div class="kk-big"><span data-draw="ov" data-key="投資の評価額" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の評価額">—</span>円</div><div class="kk-sub">投資とiDeCoの合計</div></div>
       <div class="kk-card"><h3>積み立てた分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の元本" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の元本">—</span>円</div><div class="kk-sub">これまでに買った額</div></div>
       <div class="kk-card"><h3>値上がりした分</h3><div class="kk-big"><span data-draw="ov" data-key="投資の値上がり" data-fmt="yen" data-source="outlook_all" data-field="値" data-where="項目=投資の値上がり">—</span>円</div><div class="kk-sub">積み立てた分の <span data-draw="ov" data-key="投資の値上がり率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の値上がり率">—</span></div></div>
-      <div class="kk-card"><h3>直近3年の年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の年率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の始まり" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=投資の始まり">—</span>から。積み立てた時期を考えた値</div></div>
+      <div class="kk-card"><h3>直近3年の年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の年率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の年率の始まり" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=投資の年率の始まり">—</span>から。積み立てた時期を考えた値</div></div>
       <div class="kk-card"><h3>始めてからの年利</h3><div class="kk-big"><span data-draw="ov" data-key="投資の始めてからの年率" data-fmt="pct" data-source="outlook_all" data-field="値" data-where="項目=投資の始めてからの年率">—</span></div><div class="kk-sub"><span data-draw="ov" data-key="投資の最初の買付" data-fmt="month" data-source="outlook_all" data-field="値" data-where="項目=投資の最初の買付">—</span>の最初の購入から</div></div>
     </div>
     <div class="kk-legend" style="margin-top: var(--cds-gap-md)"><span style="--sw: var(--kk-invest-base)">積み立てた分</span><span style="--sw: var(--kk-invest)">値上がりした分</span></div>
@@ -270,6 +276,10 @@
       </table>
     </div>
     <h3 class="kk-h" style="margin-top: var(--cds-gap-xl)">何に投資しているか</h3>
+    <p class="kk-note">銘柄ごとの値上がり率（取得額に対する今の損益）。買い始めた時期が違うので、長く持っている銘柄ほど高く出やすくなります。</p>
+    <div class="kk-chart" data-draw="fundsbar" data-source="funds_all"></div>
+    <p class="kk-note" style="margin-top: var(--cds-gap-md)">銘柄ごとの基準価額・株価の値動き（月末）。チェックした銘柄がそろう最初の月を0%として比べます（記録が1年に満たない銘柄は、自分の最初の月から）。下の表のチェックで銘柄を切り替えられます。</p>
+    <div class="kk-chart" data-draw="fundsline" data-source="fundhist"></div>
     <div class="kk-tablewrap">
       <table class="kk-wrap1" data-source="funds_all" data-row-key="銘柄">
         <thead><tr><th data-field="銘柄">銘柄</th><th data-field="評価額">評価額</th><th>割合</th><th data-field="取得額">取得額</th><th data-field="損益">損益</th></tr></thead>
@@ -1324,18 +1334,100 @@ dash.calc('growth_cat', {
     el.insertBefore(svg.node(), el.firstChild);
   });
   const gainCls = (v) => (v > 0 ? 'kk-good' : v < 0 ? 'kk-bad' : '');
+  // 借入ごとの残りと完済の見込み
+  dash.draw('loanstable', (tb) => {
+    const d = dash.data('loans');
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    tb.replaceChildren(...d.data.map((r) => { const [y, m] = String(r['完済の見込み'] ?? '').split('-'); return mkRow([[r['借入']], [kkYen(kkNum(r['残高'])) + '円'], [kkYen(kkNum(r['毎月の返済額'])) + '円'], [kkYen(kkNum(r['残りの返済回数'])) + '回'], [y && m ? `${y}年${+m}月` : '—']]); }));
+  });
   dash.draw('investyeartable', (tb) => {
     const d = dash.data('investyear_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     tb.replaceChildren(...d.data.map((r) => { const g = kkNum(r['値上がり']); return mkRow([[r['年']], [kkYen(kkNum(r['年初の評価額']))], [kkYen(kkNum(r['積み立てた額']))], [signedYen(g), gainCls(g)], [kkYen(kkNum(r['年末の評価額']))], [kkNum(r['利回り']).toFixed(1) + '%']]); }));
   });
+  // 銘柄ごとの値上がり率の横棒（上に銘柄名、下に棒）
+  dash.draw('fundsbar', (el) => {
+    const d = dash.data('funds_all');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    if (d.status !== 'ok') { failed(el, d); return; }
+    el.querySelectorAll(':scope > svg, :scope > .kk-err').forEach((n) => n.remove());
+    const rows = d.data.map((r) => ({ k: r['銘柄'], v: kkNum(r['評価額']), p: kkNum(r['取得額']) })).filter((r) => r.p > 0)
+      .map((r) => ({ ...r, g: r.v - r.p, pct: ((r.v - r.p) / r.p) * 100 })).sort((a, b) => b.pct - a.pct);
+    if (!rows.length) return;
+    const W = el.clientWidth, rh = 40, m = { t: 4, r: 64, b: 4, l: 8 }, H = m.t + m.b + rows.length * rh;
+    const x = d3.scaleLinear([Math.min(0, d3.min(rows, (r) => r.pct)), Math.max(0, d3.max(rows, (r) => r.pct))], [m.l, W - m.r]).nice();
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '銘柄ごとの値上がり率を比べた横棒グラフ');
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * rh})`);
+    g.append('text').attr('x', m.l).attr('y', 13).style('font-size', '12px').style('fill', 'var(--color-fg-muted)').text((r) => r.k);
+    g.append('rect').attr('x', (r) => x(Math.min(0, r.pct))).attr('y', 18).attr('height', 14).attr('rx', 2)
+      .attr('width', (r) => Math.max(1, Math.abs(x(r.pct) - x(0)))).style('fill', (r) => (r.pct >= 0 ? kkC.invest : kkC.debt)).attr('opacity', 0.85);
+    g.append('text').attr('x', (r) => Math.max(x(r.pct), x(0)) + 6).attr('y', 30).style('font-size', '12px').style('font-variant-numeric', 'tabular-nums')
+      .text((r) => (r.pct > 0 ? '+' : r.pct < 0 ? '−' : '±') + Math.abs(r.pct).toFixed(1) + '%');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg-muted)').attr('opacity', 0.5);
+    const t = tip(el);
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (ev, r) => showTip(el, t, ev, [r.k, `評価額 ${kkYen(r.v)}円`, `取得額 ${kkYen(r.p)}円`, `損益 ${signedYen(r.g)}円（${r.pct.toFixed(1)}%）`]))
+      .on('pointerleave', (ev) => { if (ev.pointerType === 'touch') return; t.hidden = true; });
+    el.insertBefore(svg.node(), el.firstChild);
+  });
+  // 銘柄ごとの値動き（基準価額・株価の騰落率の折れ線）。表示する銘柄は表のチェックで選ぶ（ページを開いている間だけ覚える）
+  const kkFundColors = ['var(--dash-c0)', 'var(--dash-c1)', 'var(--dash-c2)', 'var(--dash-c3)', 'var(--dash-c4)', 'var(--dash-c5)', 'var(--cds-text-secondary)'];
+  const kkFundOff = new Set();
+  const kkFundColor = () => { const d = dash.data('funds_all'); const names = d.status === 'ok' ? d.data.map((r) => r['銘柄']) : []; return (k) => kkFundColors[Math.max(0, names.indexOf(k)) % kkFundColors.length]; };
+  let kkFundLineEl = null;
+  const drawFundsLine = (el) => {
+    const d = dash.data('fundhist');
+    el.classList.toggle('dash-skeleton', d.status === 'loading');
+    el.querySelectorAll(':scope > svg, :scope > .kk-err, :scope > .kk-empty').forEach((n) => n.remove());
+    if (d.status !== 'ok') { if (d.status !== 'loading') el.hidden = true; return; }
+    el.hidden = false;
+    const parse = d3.utcParse('%Y-%m-%d'), color = kkFundColor();
+    const all = d.data.map((r) => ({ k: r['銘柄'], day: r['日付'], dt: parse(r['日付']), price: +r['価格'] })).filter((r) => r.price > 0);
+    const picked = d3.groups(all.filter((r) => !kkFundOff.has(r.k)), (r) => r.k);
+    // そろえる起点: 記録が12か月以上ある銘柄の最初の月のうち、いちばん遅いもの
+    const longs = picked.filter(([, rs]) => rs.length >= 12);
+    const base = longs.length ? d3.max(longs, ([, rs]) => rs[0].day) : '';
+    const series = picked.map(([k, rs]) => { const s0 = rs.filter((r) => r.day >= base); const b = s0[0].price; return [k, s0.map((r) => ({ ...r, pct: (r.price / b - 1) * 100 }))]; });
+    const W = el.clientWidth, H = 280, m = { t: 12, r: 12, b: 26, l: 44 };
+    if (!series.length) { const p = document.createElement('p'); p.className = 'kk-note kk-empty'; p.textContent = '表で銘柄を選ぶと、ここに推移が出ます。'; el.appendChild(p); return; }
+    const x = d3.scaleUtc(d3.extent(series.flatMap(([, rs]) => rs), (r) => r.dt), [m.l, W - m.r]);
+    const vis = series.flatMap(([, rs]) => rs);
+    const y = d3.scaleLinear([Math.min(0, d3.min(vis, (r) => r.pct)), Math.max(0, d3.max(vis, (r) => r.pct))], [H - m.b, m.t]).nice();
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', '銘柄ごとの基準価額・株価の月末の値動きを、起点を0%にそろえて比べた折れ線グラフ');
+    svg.append('g').attr('class', 'kk-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--color-fg-muted)').attr('opacity', 0.6);
+    svg.append('g').selectAll('path').data(series).join('path').attr('fill', 'none').style('stroke', ([k]) => color(k)).attr('stroke-width', 2).attr('d', ([, rs]) => d3.line((r) => x(r.dt), (r) => y(r.pct))(rs));
+    const t = tip(el);
+    const days = [...new Set(vis.map((r) => r.day))].sort();
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--color-fg-muted)').attr('opacity', 0);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (ev) => {
+        const dts = days.map(parse), i = Math.min(days.length - 1, d3.bisector((q) => q).center(dts, x.invert(d3.pointer(ev)[0])));
+        const day = days[i];
+        guide.attr('x1', x(dts[i])).attr('x2', x(dts[i])).attr('opacity', 1);
+        showTip(el, t, ev, [day, ...vis.filter((r) => r.day === day).sort((a, b) => b.pct - a.pct).map((r) => `${r.k} ${(r.pct > 0 ? '+' : r.pct < 0 ? '−' : '±') + Math.abs(r.pct).toFixed(1)}%（${d3.format(',')(r.price)}円）`)]);
+      })
+      .on('pointerleave', (ev) => { if (ev.pointerType === 'touch') return; t.hidden = true; guide.attr('opacity', 0); });
+    el.insertBefore(svg.node(), el.firstChild);
+  };
+  dash.draw('fundsline', (el) => { kkFundLineEl = el; drawFundsLine(el); });
+  // 表の銘柄の行に、推移のグラフに出すかどうかのチェックを付ける
+  const fundCheck = (tr, k) => {
+    const td = tr.firstChild, cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !kkFundOff.has(k); cb.style.accentColor = kkFundColor()(k); cb.style.marginRight = '6px'; cb.setAttribute('aria-label', `${k}を推移のグラフに出す`);
+    cb.addEventListener('change', () => { if (cb.checked) kkFundOff.delete(k); else kkFundOff.add(k); if (kkFundLineEl) drawFundsLine(kkFundLineEl); });
+    td.textContent = '';
+    td.append(cb, k);
+    return tr;
+  };
   dash.draw('fundstable', (tb) => {
     const d = dash.data('funds_all');
     if (d.status !== 'ok') { tb.replaceChildren(); return; }
     const rows = d.data.map((r) => ({ c: r['分類'], k: r['銘柄'], v: kkNum(r['評価額']), p: kkNum(r['取得額']), g: kkNum(r['損益']) }));
     const all = d3.sum(rows, (r) => r.v);
     const line = (name, rs) => { const g = d3.sum(rs, (r) => r.g), v = d3.sum(rs, (r) => r.v); return mkRow([[name], [kkYen(v)], [((v / all) * 100).toFixed(1) + '%'], [kkYen(d3.sum(rs, (r) => r.p))], [signedYen(g), gainCls(g)]]); };
-    tb.replaceChildren(...[...new Set(rows.map((r) => r.c))].flatMap((c) => { const rs = rows.filter((r) => r.c === c); return [boldRow(line(c, rs)), ...rs.map((r) => line('　' + r.k, [r]))]; }), boldRow(line('合計', rows)));
+    tb.replaceChildren(...[...new Set(rows.map((r) => r.c))].flatMap((c) => { const rs = rows.filter((r) => r.c === c); return [boldRow(line(c, rs)), ...rs.map((r) => fundCheck(line(r.k, [r]), r.k))]; }), boldRow(line('合計', rows)));
   });
 
   // 株が下がったときの影響
