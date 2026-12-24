@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家計ダッシュボード（サンプル）</title><meta name="robots" content="noindex">
+<style>
+:root{--cds-gap-xs:.5rem;--cds-gap-sm:.75rem;--cds-gap-md:1rem;--cds-gap-lg:1.75rem;--cds-gap-xl:2.5rem;--cds-pad-sm:.5rem;--cds-pad-md:.75rem;--cds-pad-lg:1rem;--cds-radius:.5rem;
+--cds-font-size-caption:.75rem;--cds-font-size-body:.875rem;--cds-font-size-heading:.9375rem;--cds-font-size-title:1.375rem;--cds-font-weight-medium:500;
+--font-anthropic-serif:ui-serif,"Times New Roman","Hiragino Mincho ProN",serif;
+--color-fg:#000000e6;--color-fg-muted:#0009;--cds-text-secondary:#0009;--color-panel:#fff;--color-bg:#f9f9f9;--color-border-line:#00000014;--cds-border:#00000014;--color-bad:#a42528;--color-ok:#006c10;
+--cds-chart-axis:#c2c2c2;--cds-chart-grid:#0b0b0b1a;--cds-surface-popover:#fff;--cds-shadow-popover:0 8px 24px #0000001f,0 2px 6px #00000014;--dash-c0:#257de0;--dash-c1:#f47230;--dash-c2:#00b894;--dash-c3:#f2a600;--dash-c4:#ee7fac;--dash-c5:#008a17;}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ffffffed;--color-fg-muted:#ffffff91;--cds-text-secondary:#ffffff91;--color-panel:#1f1f1f;--color-bg:#0b0b0b;--color-border-line:#ffffff0a;--cds-border:#ffffff0a;--color-bad:#f49090;--color-ok:#53c556;
+--cds-chart-axis:#383838;--cds-chart-grid:#ffffff1a;--cds-surface-popover:#303030;--cds-shadow-popover:0 8px 24px #00000052,0 2px 6px #0003;--dash-c0:#338ced;--dash-c1:#e76624;--dash-c2:#00a888;--dash-c3:#d28e05;--dash-c4:#e24d8b;--dash-c5:#0aac23;}}
+html{color-scheme:light dark}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:ui-sans-serif,system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px;line-height:1.45}
+.demo-wrap{padding:24px;max-width:980px;margin:0 auto}
+.demo-wrap .kk{margin:0 auto}
+.demo-head h1{font-size:var(--cds-font-size-title);font-weight:400;font-family:var(--font-anthropic-serif);margin:0 0 var(--cds-gap-xs)}
+.demo-banner{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-lg)}
+h1,h2,h3,h4,p,ul{margin:0}
+h2,h3{font-weight:400}
+.kk-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+th{font-weight:700} td{font-variant-numeric:tabular-nums}
+.dash-select{font:inherit;line-height:1.37;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:4.2px 24px 4.2px 9px;line-height:19.2px;font-size:12px;appearance:none;
+background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 9px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+input[type=number],select{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:6px;padding:2px 6px}
+.demo-banner:empty{display:none}</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head><body><div class="demo-wrap">
+<header class="demo-head"><h1 id="title">家計ダッシュボード（サンプル）</h1><p class="demo-banner" id="banner"></p></header>
+<div id="page"></div>
+</div>
+<script>
+const NAMES = ["salary", "monthly", "kakeibo", "purpose", "expense", "views", "assets", "minimum", "pace", "outlook", "large", "fixvar", "change", "invest", "investyear", "funds", "reserve", "reservesum", "texts"], DATA = {}, calcs = {}, draws = {}, ons = [];
+let ready = false;
+const run = (fn, ...a) => { try { fn(...a); } catch (e) { console.error(e); } };
+window.dash = { colors: ["var(--dash-c0)", "var(--dash-c1)", "var(--dash-c2)", "var(--dash-c3)", "var(--dash-c4)", "var(--dash-c5)"],
+  calc(n, o) { calcs[n] = o; },
+  onData(fn) { ons.push(fn); if (ready) run(fn); },
+  data(n) {
+    if (!ready) return { status: 'loading', data: [] };
+    if (DATA[n]) return { status: 'ok', data: DATA[n] };
+    const c = calcs[n]; if (c) return { status: 'ok', data: c.fn(...c.inputs.map((i) => DATA[i] || [])) };
+    return { status: 'missing', data: [] };
+  },
+  draw(n, fn) { if (fn) draws[n] = fn; const f = draws[n]; if (!f) return; document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => run(f, el)); },
+};
+const csv = (n) => fetch('data/' + n + '.csv').then((r) => (r.ok ? r.text() : null)).then((t) => { if (t != null) DATA[n] = d3.csvParse(t); }).catch(() => {});
+(async () => {
+  const loading = Promise.all(NAMES.map(csv));
+  // ページ（Claude版と同じ dashboard.html）を差し込む。script は作り直して順に実行する
+  const tpl = document.createElement('template');
+  tpl.innerHTML = await (await fetch('dashboard.html')).text();
+  const wrap = document.getElementById('page');
+  [...tpl.content.childNodes].forEach((n) => {
+    if (n.nodeName === 'SCRIPT') { const s = document.createElement('script'); s.textContent = n.textContent; wrap.appendChild(s); }
+    else wrap.appendChild(n);
+  });
+  await loading;
+  ready = true;
+  const T = Object.fromEntries((DATA.texts || []).map((r) => [r['キー'], r['本文']]));
+  if (T['page-title']) { document.title = T['page-title']; document.getElementById('title').textContent = T['page-title']; }
+  if (T['page-banner']) document.getElementById('banner').textContent = T['page-banner'];
+  // data-draw のない表は、見出しの data-field に合わせて行を入れる（アプリと同じ）
+  document.querySelectorAll('table[data-source]').forEach((t) => {
+    if (t.querySelector('[data-draw]')) return;
+    const d = dash.data(t.dataset.source.split(' ')[0]).data, ths = [...t.querySelectorAll('thead th')];
+    const tb = t.querySelector('tbody') || t.appendChild(document.createElement('tbody'));
+    d.forEach((r) => { const tr = document.createElement('tr'); ths.forEach((th) => { const td = document.createElement('td'); td.textContent = r[th.dataset.field] ?? ''; tr.appendChild(td); }); tb.appendChild(tr); });
+  });
+  ons.forEach((fn) => run(fn));
+  Object.keys(draws).forEach((n) => dash.draw(n));
+})();
+</script>
+</body></html>
